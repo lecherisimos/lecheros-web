@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" fill="none">
+  <title>Lecheros — Logo Horizontal (Monocromático Oscuro)</title>
+  <g transform="translate(4, 0)">
+    <path d="M 74 8 Q 77 18, 87 21 Q 77 24, 74 34 Q 71 24, 61 21 Q 71 18, 74 8 Z" fill="#242730"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M 28 44 Q 27 36, 36 36 L 84 36 Q 93 36, 92 44 L 84 96 Q 82 108, 70 108 L 50 108 Q 38 108, 36 96 Z M 38 57 C 48 49, 56 64, 67 58 C 74 54, 78 49, 82 52 L 77 93 Q 76 99, 69 99 L 51 99 Q 44 99, 43 93 Z" fill="#242730"/>
+  </g>
+  <text x="118" y="82" fill="#242730" font-family="'Fredoka', 'SF Pro Rounded', 'Nunito', ui-rounded, sans-serif" font-size="62" font-weight="600" letter-spacing="-1">Lecheros</text>
+</svg>

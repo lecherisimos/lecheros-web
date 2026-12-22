@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="280" height="200" fill="none">
+  <title>Lecheros — Logo Apilado (Vaso Dorado con Ola Suave)</title>
+  <g transform="translate(80, 10)">
+    <path d="M 78 11 Q 81 21, 91 24 Q 81 27, 78 37 Q 75 27, 65 24 Q 75 21, 78 11 Z" fill="#F4B942"/>
+    <path d="M 32 40 C 31.5 36.5, 34 34, 37.5 34 L 86.5 34 C 90 34, 92.5 36.5, 92 40 L 84 96 C 83.2 101.5, 78.5 106, 72.5 106 L 47.5 106 C 41.5 106, 36.8 101.5, 36 96 Z" fill="#A86000"/>
+    <path d="M 28 40 C 27.5 36.5, 30 34, 33.5 34 L 82.5 34 C 86 34, 88.5 36.5, 88 40 L 80 93 C 79.2 98.5, 74.5 102, 69 102 L 47 102 C 41.5 102, 36.8 98.5, 36 93 Z" fill="#F4B942"/>
+    <path d="M 37.5 55 C 45 53, 52 59, 60 58 C 68 57, 75 50, 81.5 52 L 76.5 89 C 76 92.5, 73 95, 69 95 L 47 95 C 43 95, 40 92.5, 39.5 89 Z" fill="#FFFDF8"/>
+  </g>
+  <text x="140" y="176" text-anchor="middle" fill="#1C1516" font-family="'Fredoka', 'SF Pro Rounded', 'Nunito', ui-rounded, sans-serif" font-size="54" font-weight="600" letter-spacing="-1">Lecheros</text>
+</svg>
