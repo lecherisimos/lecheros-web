@@ -1,6 +1,6 @@
 # Lecheros — web y branding
 
-Entrega independiente de prototipos web y recursos de marca. No es una versión aprobada para producción ni un despliegue. No incluye la aplicación móvil, la API ni el historial del monorepo.
+Entrega independiente de prototipos web y recursos de marca. La demostración se publica en [GitHub Pages](https://lecherisimos.github.io/lecheros-web/). No incluye la aplicación móvil, la API ni el historial del monorepo.
 
 ## Abrir localmente
 
@@ -54,7 +54,7 @@ Al sustituir el vídeo también deben actualizarse los tres retratos de `media/`
 
 Las animaciones no están aprobadas. Los experimentos rechazados y los vídeos ajenos de diagnóstico no se incluyen.
 
-Los planes y precios son referencias de diseño pendientes de validación comercial. Esta web no procesa compras, suscripciones ni pagos. Publicar el código no activa GitHub Pages ni otro alojamiento.
+Los planes y precios son referencias de diseño pendientes de validación comercial. Esta web no procesa compras, suscripciones ni pagos. GitHub Pages sirve la raíz de la rama `main` como sitio estático.
 
 ## Dependencias y recursos
 
