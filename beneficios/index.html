@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/navbar.css">
   <link rel="stylesheet" href="/beneficios/film.css">
   <script>if(location.pathname!='/beneficios')history.replaceState(history.state,'','/beneficios'+location.search+location.hash)</script>
-  <script defer src="/beneficios/film.js"></script>
+  <script type="module" src="/beneficios/film.js"></script>
 </head>
 <body>
 <script src="/assets/navbar.js" data-page="beneficios"></script>
@@ -24,6 +24,7 @@
   <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
 </svg>
 <main>
+  <div class="journey">
   <section class="benefits" aria-label="Beneficios de Lechero">
     <div class="choice" role="group" aria-label="¿Qué quieres hacer?">
       <button data-role="organizar" aria-pressed="true">Quiero organizar</button>
@@ -34,13 +35,13 @@
       <span data-copy="participar" hidden>¿Qué te gustaría<br><em>ganar?</em></span>
     </h1>
     <figure class="film">
-      <video muted playsinline preload="none" controls width="1200" height="1000"
-        poster="/beneficios/media/portada.webp" src="/beneficios/media/vaso.mp4"
+      <video muted playsinline preload="none" controls width="960" height="800"
+        poster="/beneficios/media/portada.webp" src="/beneficios/media/recorrido.mp4"
         aria-label="Una caja de Lechero se abre y la leche llena el vaso del sorteo"></video>
       <div class="controls" hidden>
         <button class="play" aria-label="Reproducir animación"><svg aria-hidden="true"><use href="#play"/></svg></button>
-        <input aria-label="Posición del video en segundos" type="range" min="0" max="10" step="0.1" value="0">
-        <output aria-hidden="true">0:00 / 0:10</output>
+        <input aria-label="Posición del video en segundos" type="range" min="0" max="10" step="0.01" value="0">
+        <output aria-hidden="true">Desliza ↓</output>
       </div>
     </figure>
     <div class="reasons" data-copy="organizar">
@@ -81,6 +82,7 @@
       <a class="plans" href="/planes">Ver planes</a>
     </div>
   </section>
+  </div>
   <section class="rules" aria-labelledby="rules-title">
     <div class="inner">
       <div>

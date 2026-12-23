@@ -3,6 +3,8 @@ from pathlib import Path
 import sys
 import subprocess
 import imageio_ffmpeg
+import av
+import json
 
 import cv2
 import numpy as np
@@ -59,7 +61,8 @@ def halfway(image,a,b):
 command=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo',
          '-pix_fmt','bgr24','-s',f'{width}x{height}','-framerate','48','-i','-',
          '-an','-c:v','libx264','-preset','slow','-crf','23','-pix_fmt','yuv420p',
-         '-g','24','-movflags','+faststart',str(output/'vaso.mp4')]
+         '-vf','scale=960:800:flags=lanczos','-bf','0','-g','8','-sc_threshold','0',
+         '-movflags','+faststart',str(output/'recorrido.mp4')]
 with subprocess.Popen(command,stdin=subprocess.PIPE) as encoder:
     prev=read(0)
     assert cv2.imwrite(str(output/'portada.webp'),prev,[cv2.IMWRITE_WEBP_QUALITY,91])
@@ -75,3 +78,15 @@ with subprocess.Popen(command,stdin=subprocess.PIPE) as encoder:
 source.release()
 if encoder.returncode:
     raise SystemExit(encoder.returncode)
+
+# Index byte ranges in presentation order. With no B-frames each group
+# can be decoded independently, from its first frame, even on reverse scroll.
+with av.open(str(output/'recorrido.mp4')) as container:
+    stream = container.streams.video[0]
+    config = stream.codec_context.extradata
+    packets = [p for p in container.demux(stream) if p.size]
+    assert len(packets)==480 and all(p.is_keyframe==(i%8==0) for i,p in enumerate(packets))
+    assert all(a.pos+a.size==b.pos for a,b in zip(packets,packets[1:]))
+    info = dict(codec='avc1.'+config[1:4].hex(),description=list(config),group=8,
+                offsets=[p.pos for p in packets]+[packets[-1].pos+packets[-1].size])
+    (output/'recorrido.json').write_text(json.dumps(info,separators=(',', ':'))+'\n')

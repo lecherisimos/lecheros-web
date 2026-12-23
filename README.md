@@ -16,7 +16,7 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/navbar.js) con [estilos compartidos](assets/navbar.css). Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
 
-- [Beneficios](beneficios/) presenta las ventajas de organizar y participar con un video de reproducción nativa.
+- [Beneficios](beneficios/) presenta las ventajas de organizar y participar con una animación controlada por el desplazamiento.
 - [Planes](planes/) abre el carrusel 3D de botellas con Entera al centro.
 - [Rochele](rochele/) conserva el carrusel y el recorrido circular. La demo incluye [Organizar](rochele/?rol=organizar#demo) y [Participar](rochele/?rol=participar#demo) con datos de prueba.
 - Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](assets/navbar.js). Hasta entonces el selector ofrece probar la demo.
@@ -26,14 +26,14 @@ Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/
 
 ## Video de Beneficios
 
-El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 1200 × 1000 a 48 fps y su portada. Las coordenadas de la etiqueta corresponden a este máster.
+El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 960 × 800 a 48 fps, un índice de fotogramas y una portada. Las coordenadas de la etiqueta corresponden a este máster.
 
-La página usa reproducción nativa silenciosa mientras el video está visible. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
+El desplazamiento controla la apertura de la caja y el llenado del vaso en ambos sentidos. WebCodecs decodifica grupos independientes de ocho fotogramas del mismo MP4 y conserva hasta cuatro grupos cercanos. Si el navegador no lo admite, se usa la posición de reproducción del video. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
 
 Para regenerar el video y la portada desde la raíz del proyecto
 
 ```sh
-uv run --with opencv-python-headless --with imageio-ffmpeg tools/prepare-benefits.py artifacts/masters/beneficios-4k.mp4
+uv run --with av --with opencv-python-headless --with imageio-ffmpeg tools/prepare-benefits.py artifacts/masters/beneficios-4k.mp4
 ```
 
 ## Recorrido de Rochele
@@ -47,7 +47,7 @@ Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motio
 Para regenerar las hojas y los mapas con un vídeo del mismo formato, desde la raíz del repositorio:
 
 ```sh
-uv run --with opencv-python-headless tools/prepare-orbit.py
+uv run --with av --with opencv-python-headless tools/prepare-orbit.py
 ```
 
 Al sustituir el vídeo también deben actualizarse los tres retratos de `media/`.
