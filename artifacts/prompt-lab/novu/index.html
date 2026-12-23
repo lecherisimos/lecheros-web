@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecheros — Sin roche. Pura suerte.</title>
 <meta name="description" content="Conoce Lecheros: sorteos por suscripción, créditos para participar y entrega antes del pago al vendedor.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../../brand-kit/svg/app-icon.svg">
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:200 1000;font-display:swap}
 h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
@@ -45,13 +45,42 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 @media(max-width:820px){.panel,.story,.partners{scroll-margin-top:88px}}
 @media(prefers-reduced-motion:reduce){.scene-art{will-change:auto}}
 
+.scene,.hero-still,.panel-art{background:#ded5c7}
+.hero-slogan span,.panel em{color:#78500b}
+#film{padding:0;border:0;background:#171534;max-width:96vw;width:min(94vw,160vh)}
+#film video{display:block;width:100%}
+#film button{position:absolute;right:12px;top:12px;margin:0;background:white;color:var(--ink);font-size:26px;width:40px;height:40px;padding:0}
+.scene-art{width:min(54%,62svh);left:50%;translate:-50% 0;top:29%;height:70%;object-position:center;mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent),linear-gradient(transparent,black 4%,black 96%,transparent);mask-composite:intersect}
+@media(min-width:821px){
+ .panel{top:27svh}
+ .progress-dashes{top:79svh}
+ .panel h2{font-size:min(3.75vw,6.3svh)}
+ .panel p{font-size:clamp(14px,min(1.22vw,2.2svh),22px);max-width:min(33vw,24em)}
+ .panel p,.panel h2{margin-top:min(2vw,3svh)}
+ .hero-slogan{top:61svh}
+ .tag{top:68svh}
+ .copy{top:39svh}
+ .wordmark .word{top:calc(72 * var(--n));font-size:min(14.9vw,21svh)}
+}
+@media(min-width:821px) and (prefers-reduced-motion:reduce){
+ .scene-art{left:68%;height:68%;top:28%}
+}
+@media(max-width:820px){
+ .hero-still,.panel-art,.panel:nth-child(2) .panel-art{height:min(112vw,54svh);object-fit:cover;mask-image:linear-gradient(transparent,black 5%,black 95%,transparent);mix-blend-mode:normal}
+ .hero-still{margin-top:18px}
+ .hero,.story,.scrolled .topbar{background:#ded5c7}
+ .tag{position:relative;right:auto;bottom:auto;width:max-content;margin:6px 20px 0 auto}
+ .hero-still,.panel-art,.panel:nth-child(2) .panel-art{object-fit:contain}
+ .panel-art,.hero-still{mask-image:linear-gradient(transparent,black 4%,black 96%,transparent),linear-gradient(90deg,transparent,black 9%,black 91%,transparent);mask-composite:intersect}
+ .scrolled .topbar{background:linear-gradient(#ded5c7 60%,transparent)}
+}
 </style>
 </head>
 <body class="no-js">
 <a class="skip" href="#top">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 <header class="topbar" aria-label="Navegación principal">
-<a class="pill trailer" href="#walk">CÓMO FUNCIONA <span class="round" aria-hidden="true">↘</span></a>
+<a class="pill trailer" href="media/rochele-4k.mp4" aria-haspopup="dialog">VER TRÁILER 4K <span class="round" aria-hidden="true">▶</span></a>
 <span class="center-label">SORTEOS. A TU MANERA.</span>
 <a class="pill market" href="#partners">NUESTRO UNIVERSO <span class="round" aria-hidden="true">Ⅱ</span></a>
 <a class="mini" href="#top" tabindex="-1">Lecheros<span style="font-size:.45em;vertical-align:super">®</span></a>
@@ -63,17 +92,17 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 </nav>
 <main>
 <div class="stage" id="top">
-<div class="scene" aria-hidden="true"><canvas></canvas><img class="scene-art" src="../../brand-kit/img/mascot-malote-3.jpg" alt=""></div>
+<div class="scene" aria-hidden="true"><canvas></canvas><img class="scene-art" src="media/frente.webp" alt=""></div>
 <section class="hero" aria-labelledby="hero-title"><div class="frame">
 <h1 class="wordmark" id="hero-title" aria-label="Lecheros"><span class="word word-first" data-fit="1334">LECHEROS</span></h1><p class="hero-slogan">Sin roche.<br><span>Pura suerte.</span></p>
 <p class="copy"><span class="mask"><span><b>SORTEOS PARA</b></span></span><span class="mask"><span>MÁS PERSONAS.</span></span><span class="mask"><span>ESA ES LA IDEA.</span></span></p>
 <p class="copy second"><span class="mask"><span>TU SUSCRIPCIÓN.</span></span><span class="mask"><span><b>TUS CRÉDITOS.</b></span></span><span class="mask"><span>TÚ ELIGES.</span></span></p>
-<img class="hero-still" data-src="../../brand-kit/img/mascot-malote-3.jpg" alt="Personaje de Lecheros: vaso de leche con lentes mostaza, chaqueta índigo y mano señalando al visitante.">
+<img class="hero-still" data-src="media/frente.webp" alt="Rochele, con lentes mantequilla, chaqueta índigo y zapatillas magenta.">
 <span class="tag">ROCHELE. <svg viewBox="0 0 46 8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 4h44m-4-3 4 3-4 3"/></svg></span>
 </div></section>
 <section class="story" id="walk" aria-label="Cómo funciona Lecheros"><div class="stick">
-<article class="panel"><span class="panel-label">01 /</span><h2><span class="mask"><span>ELIGE CON</span></span><span class="mask"><span>TUS CRÉDITOS.</span></span></h2><p>Tu suscripción activa te permite usar créditos para comprar posiciones. <em>Tú eliges en qué sorteos participar.</em> Participar no garantiza ganar.</p><img class="panel-art" src="../../brand-kit/img/mascot-malote-3.jpg" alt="Rochele, con lentes mostaza y chaqueta índigo."></article>
-<article class="panel"><span class="panel-label">02 /</span><h2><span class="mask"><span>LA ENTREGA</span></span><span class="mask"><span>VA PRIMERO.</span></span></h2><p>El vendedor cobra cuando se confirma la entrega, también automáticamente cuando corresponde. ¿Se cancela el sorteo o no llega a la meta? <em>Tus créditos vuelven.</em></p><img class="panel-art" src="../../brand-kit/img/mascot-malote-3.jpg" alt="Rochele, con lentes mostaza y chaqueta índigo."></article>
+<article class="panel"><span class="panel-label">01 /</span><h2><span class="mask"><span>ELIGE CON</span></span><span class="mask"><span>TUS CRÉDITOS.</span></span></h2><p>Con tu suscripción activa, usa tus créditos para elegir tus números. <em>Tú eliges en qué sorteos participar.</em> Participar no garantiza ganar.</p><img class="panel-art" src="media/perfil.webp" alt="Rochele camina de perfil."></article>
+<article class="panel"><span class="panel-label">02 /</span><h2><span class="mask"><span>LA ENTREGA</span></span><span class="mask"><span>VA PRIMERO.</span></span></h2><p>El vendedor cobra tras la confirmación de entrega. En algunos casos, la confirmación es automática. ¿Se cancela el sorteo o no llega a la meta? <em>Tus créditos vuelven.</em></p><img class="panel-art" src="media/saludo.webp" alt="Rochele guiña el ojo y hace la señal de paz."></article>
 <div class="progress-dashes" aria-hidden="true"><span><i></i></span><span><i></i></span></div>
 
 </div></section>
@@ -87,9 +116,15 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 </section>
 </main>
 <div class="bottom" aria-label="Controles del recorrido"><a class="pill roadmap" href="#walk">CÓMO FUNCIONA <span class="round" aria-hidden="true">↝</span></a><button class="random" aria-label="Explorar un personaje al azar"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 6h16l-2 19H8z"/><path fill="#fed766" d="M5 10h18v5H5zM17 1h3v7h-3z"/><path stroke="white" fill="none" d="M11 19q3 3 6 0"/></svg></button><div class="switch"><span class="hint">PULSA</span><button class="key">LECHEBAR</button><span class="hint">PARA SEGUIR</span></div><a class="index-link" href="#partners">EL UNIVERSO ↗</a><span class="dots" aria-hidden="true"><i style="--dot:0"></i><i style="--dot:1"></i><i style="--dot:2"></i><i style="--dot:3"></i><i style="--dot:4"></i></span></div>
+<dialog id="film" aria-label="Tráiler de Rochele en 4K">
+  <video controls playsinline preload="none" aria-label="Rochele camina, gira y te saluda"></video>
+  <button autofocus aria-label="Cerrar tráiler">×</button>
+</dialog>
 <dialog id="availability-dialog"><h2>Estamos preparando Lecheros.</h2><p>Esta página presenta el concepto. Todavía no hay un enlace público de registro o descarga confirmado.</p><button autofocus>Cerrar</button></dialog>
 <dialog id="legal-dialog"><h2>Información legal</h2><p>Los términos y la política de privacidad definitivos están pendientes de publicación. Esta demostración no permite registrarse, comprar créditos ni participar en sorteos.</p><button autofocus>Cerrar</button></dialog>
-<noscript><style>.gallery-controls,.menu-button,.random,.key{display:none}.caption{transform:none}.hero-still{display:block}.hero-still{content:url('../../brand-kit/img/mascot-malote-3.jpg')}@media(min-width:821px){.hero-still{display:none}.no-js .story{height:auto;padding:70px 8%;background:#f9f9f9}.no-js .stick{height:auto;overflow:visible;position:static}.no-js .panel,.no-js .panel:first-child{position:relative;left:auto;top:auto;width:auto;margin-bottom:60px}.no-js .panel-art{display:block;width:400px;height:400px;object-fit:contain;position:absolute;right:0;top:-30px}.no-js .panel p{max-width:45%}}</style></noscript>
+<noscript><style>.gallery-controls,.menu-button,.random,.key{display:none}.caption{transform:none}.hero-still{display:block}.hero-still{content:url('media/frente.webp')}@media(min-width:821px){.hero-still{display:none}.no-js .story{height:auto;padding:70px 8%;background:#f9f9f9}.no-js .stick{height:auto;overflow:visible;position:static}.no-js .panel,.no-js .panel:first-child{position:relative;left:auto;top:auto;width:auto;margin-bottom:60px}.no-js .panel-art{display:block;width:400px;height:400px;object-fit:contain;position:absolute;right:0;top:-30px}.no-js .panel p{max-width:45%}}</style></noscript>
+<script src="../moo-moo/vendor/lenis.min.js"></script>
+<script src="recorrido.js"></script>
 <script>
 (() => {
 'use strict';
@@ -102,24 +137,41 @@ const mobile = matchMedia('(max-width: 820px)');
 const body = document.body, stage = select('.stage'), story = select('.story'), partners = select('.partners');
 body.classList.remove('no-js');
 if (!reduced.matches) body.classList.add('pre');
-let lenis, sceneReady = false, previousTime = 0, currentFrame = 0, lastPaint = '', mode = 'original-still';
-const videoSource = '';
-const imageCache = new Map(), frames = [], loadingBitmaps = new Set();
-const canvas = select('.scene canvas'), context = canvas.getContext('2d');
+let lenis, previousTime = 0, currentFrame = 0;
+const trailer = select('.trailer'), film = select('#film'), player = film.querySelector('video');
+const canvas = select('.scene canvas');
+const orbit = recorridoRochele(canvas, trailer.href);
+trailer.addEventListener('click', event => {
+  event.preventDefault();
+  film.showModal();
+  lenis?.stop();
+  if (player.src !== orbit.source) player.src = orbit.source;
+  player.currentTime = 0;
+  player.play().catch(() => player.focus());
+});
+film.addEventListener('close', () => { player.pause(); lenis?.start(); });
 all('.word').forEach(word => { const text = word.textContent; word.textContent = ''; [...text].forEach(letter => { const span = document.createElement('span'); span.className = 'letter'; span.textContent = letter === ' ' ? '\u00a0' : letter; word.append(span); }); });
 function sizePage() {
   document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
   document.documentElement.style.setProperty('--u', document.documentElement.clientWidth / (mobile.matches ? 390 : 1440) + 'px');
   all('.word').forEach(word => { word.style.letterSpacing = '0px'; word.style.transform='none'; if (!mobile.matches) { const target=Number(word.dataset.fit)*document.documentElement.clientWidth/1440;const natural=word.getBoundingClientRect().width;word.style.transformOrigin='left center';if(natural>target)word.style.transform='scaleX('+(target/natural)+')';else word.style.letterSpacing=((target-natural)/(word.children.length-1))+'px'; } });
-  const ratio = Math.min(devicePixelRatio, 1.5); canvas.width = Math.round(innerWidth * ratio); canvas.height = Math.round(innerHeight * ratio); lastPaint = '';
+  const ratio = Math.min(devicePixelRatio, 2, 3840/innerWidth);
+  if (mobile.matches || reduced.matches) orbit.reset();
+  else {
+    const w = Math.round(innerWidth*ratio), h = Math.round(innerHeight*ratio);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
   all('[data-src]').forEach(image => { if (mobile.matches || reduced.matches) image.src = image.dataset.src; else image.removeAttribute('src'); });
 }
 addEventListener('resize', sizePage); sizePage();
 function goTo(top) { if (lenis && !reduced.matches) lenis.scrollTo(top, {duration:1.6}); else scrollTo({top, behavior:reduced.matches ? 'instant' : 'smooth'}); }
-function stops() { return [0, story.offsetTop + innerHeight * .02, story.offsetTop + innerHeight * 1.35, partners.offsetTop]; }
+function stops() {
+  if (mobile.matches) return [0, ...all('.panel').map(el=>el.getBoundingClientRect().top+scrollY-82), partners.offsetTop];
+  return [0, story.offsetTop + innerHeight * .61, story.offsetTop + innerHeight * 1.52, partners.offsetTop];
+}
 function advance() { const points = stops(); goTo(points.find(point => point > scrollY + innerHeight * .15) ?? 0); select('.key').classList.add('hit'); setTimeout(() => select('.key').classList.remove('hit'),140); }
 select('.key').addEventListener('click', advance);
-all('a[href^="#"]').forEach(link => link.addEventListener('click', event => { const target = select(link.getAttribute('href')); if (!target) return; event.preventDefault(); closeMenu(); history.replaceState(null,'',link.getAttribute('href')); goTo(target.getBoundingClientRect().top + scrollY); }));
+all('a[href^="#"]').forEach(link => link.addEventListener('click', event => { const target = select(link.getAttribute('href')); if (!target) return; event.preventDefault(); closeMenu(); history.replaceState(null,'',link.getAttribute('href')); goTo(target===story ? stops()[1] : target.getBoundingClientRect().top + scrollY); }));
 const menu = select('#navigation'), menuButton = select('.menu-button');
 let inertBefore = [];
 function closeMenu() { if (menu.hidden) return; menu.hidden = true; menuButton.setAttribute('aria-expanded','false'); menuButton.setAttribute('aria-label','Abrir menú'); inertBefore.forEach(([element,value]) => element.inert = value); inertBefore=[]; body.style.overflow = ''; lenis?.start(); menuButton.focus(); }
@@ -138,6 +190,7 @@ document.addEventListener('keydown',event => {
     if (event.key==='Tab') { const focusable=[...menu.querySelectorAll('a'),menuButton]; const current=focusable.indexOf(document.activeElement); event.preventDefault(); focusable[(current+(event.shiftKey ? -1 : 1)+focusable.length)%focusable.length].focus(); }
     return;
   }
+  if (document.querySelector('dialog[open]')) return;
   if (event.code==='Space' && !event.target.closest('input,textarea,select,button,a,[contenteditable=true],dialog,[role=region]')) { event.preventDefault(); advance(); }
 });
 document.addEventListener('focusin',event => { if (!menu.hidden && !menu.contains(event.target) && event.target!==menuButton) menu.querySelector('a').focus(); });
@@ -167,54 +220,18 @@ function updateScene(delta) {
   const opacity = mobile.matches ? [1,1] : reduced.matches ? [storyProgress<.5?1:0,storyProgress>=.5?1:0] : [clamp((storyProgress-.20)/.06)*(1-clamp((storyProgress-.43)/.06)),clamp((storyProgress-.64)/.08)];
   all('.panel').forEach((panel,index)=>{panel.style.opacity=opacity[index];panel.inert=opacity[index]<.01;panel.setAttribute('aria-hidden',String(opacity[index]<.01));const shift=mobile.matches||reduced.matches?0:1-ease(opacity[index]);panel.querySelectorAll('.mask>span').forEach((line,lineIndex)=>line.style.transform='translateY('+shift*(105+lineIndex*20)+'%)');panel.querySelector('p').style.transform='translateY('+shift*24+'px)';panel.querySelector('.panel-label').style.transform='translateX('+shift*16*(index===0?1:-1)+'px)';});
   const dashes=select('.progress-dashes');dashes.style.left=(opacity[0]>opacity[1]&&!reduced.matches?860:140)*document.documentElement.clientWidth/1440+'px';dashes.style.opacity=Math.max(...opacity);all('.progress-dashes i').forEach((dash,index)=>dash.style.transform='scaleX('+clamp((storyProgress-(index===0?.20:.55))/(index===0?.35:.45))+')');
-  const target=clamp(stageProgress/.85)*240;currentFrame+=(target-currentFrame)*(1-(1-(lenis?.6:.25))**(delta/16.7));if(Math.abs(target-currentFrame)<.02)currentFrame=target;
-  const framing = ease(clamp(storyProgress/.20));
-  const stillOffset = reduced.matches ? 18 : storyProgress < .43 ? -25*framing : -25+43*ease(clamp((storyProgress-.43)/.21));
-  const stillScale = reduced.matches ? .86 : 1.02-.16*framing;
-  select('.scene-art').style.transform='translateX('+(mobile.matches?0:stillOffset)+'vw) scale('+stillScale+')';
-  if(sceneReady)renderVideo(currentFrame,target);
-  window.novuState={mode,stageProgress,storyProgress,currentFrame,target,panels:opacity,frames:frames.filter(Boolean).length,bitmaps:imageCache.size,drift};
+  if (mobile.matches || reduced.matches || film.open || partners.getBoundingClientRect().top <= 0) return;
+  const target = clamp(stageProgress/.85) * orbit.last;
+  const speed = lenis ? .6 : .25;
+  currentFrame += (target-currentFrame)*(1-(1-speed)**(delta/16.7));
+  if (Math.abs(target-currentFrame)<.02) currentFrame=target;
+  orbit.render(currentFrame,target);
 }
 function animationFrame(time){const delta=Math.min(80,time-previousTime||16.7);previousTime=time;lenis?.raf(time);updateScene(delta);if(drift&&!dragging&&!document.hidden&&partners.getBoundingClientRect().top<innerHeight){track.scrollLeft+=.03*delta;const wrap=track.children[6].offsetLeft-track.children[0].offsetLeft;if(track.scrollLeft>=wrap)track.scrollLeft-=wrap;}const visible=track.clientWidth/track.scrollWidth;const fraction=track.scrollLeft/Math.max(1,track.scrollWidth-track.clientWidth);select('.gallery-progress span').style.width=(visible+(1-visible)*fraction)*100+'%';requestAnimationFrame(animationFrame);}
 requestAnimationFrame(animationFrame);
 async function entrance(){await document.fonts.ready;sizePage();body.classList.remove('pre');if(reduced.matches)return;const animations=[];const animate=(element,from,duration,delay)=>{if(element)animations.push(element.animate([from,{opacity:1,transform:'none',filter:'none'}],{duration,delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));};all('.letter').forEach((letter,index)=>animate(letter,{opacity:0,transform:'translateY(60%) rotate(4deg)'},1100,250+index*55));all('.copy .mask>span').forEach((line,index)=>animate(line,{opacity:0,transform:'translateY(100%)'},900,850+index*70));animate(select('.tag'),{opacity:0,transform:'translateX(-20px)'},900,1300);all('.topbar>:not(.mini)').forEach((item,index)=>animate(item,{opacity:0,transform:'translateY(-24px)'},900,500+index*80));all('.bottom>:not(.switch)').forEach((item,index)=>animate(item,{opacity:0,transform:'translateY(24px)'},900,700+index*80));animate(select('.key'),{opacity:0,transform:'translateY(24px)'},900,860);if(mobile.matches)animate(select('.hero-still'),{opacity:0,transform:'scale(1.08)',filter:'blur(10px)'},1800,0);await Promise.allSettled(animations.map(animation=>animation.finished));animations.forEach(animation=>animation.cancel());body.classList.add('ready');}
 setTimeout(()=>body.classList.remove('pre'),4000);setTimeout(()=>{body.classList.remove('pre');body.classList.add('ready');},6000);entrance();
-function script(source){return new Promise((resolve,reject)=>{const element=document.createElement('script');element.src=source;element.onload=resolve;element.onerror=reject;document.head.append(element);});}
-if(!reduced.matches)script('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').then(()=>{lenis=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1,anchors:true});}).catch(()=>{});
-function readyFrame(index,entry){frames[index]=entry;if(index===0&&!sceneReady){sceneReady=true;mode='video';sizePage();requestAnimationFrame(()=>requestAnimationFrame(()=>body.classList.add('scene-on')));}}
-async function decodeBitmap(index){if(!frames[index]||imageCache.has(index)||loadingBitmaps.has(index)||loadingBitmaps.size>=8)return;loadingBitmaps.add(index);try{const bitmap=await createImageBitmap(frames[index].blob);imageCache.set(index,bitmap);while(imageCache.size>56){const oldest=imageCache.keys().next().value;imageCache.get(oldest).close();imageCache.delete(oldest);}}finally{loadingBitmaps.delete(index);}}
-function cached(index){const bitmap=imageCache.get(index);if(bitmap){imageCache.delete(index);imageCache.set(index,bitmap);}return bitmap;}
-function renderVideo(playhead,target){const lower=Math.floor(playhead),blend=playhead-lower;decodeBitmap(lower);decodeBitmap(Math.min(240,lower+1));const direction=target>=playhead?1:-1;for(let distance=-4;distance<=Math.abs(target-playhead)+14;distance++)decodeBitmap(Math.max(0,Math.min(240,lower+distance*direction)));let bitmap=cached(lower),chosen=lower;if(!bitmap){for(let distance=1;distance<=12;distance++){chosen=imageCache.has(lower-distance)?lower-distance:lower+distance;bitmap=cached(chosen);if(bitmap)break;}}if(!bitmap)return;const framing=ease(clamp((playhead/240-.35)/.55));const signature=[chosen,blend.toFixed(2),framing.toFixed(3)].join(':');if(signature===lastPaint)return;lastPaint=signature;const width=canvas.width,height=canvas.height;const coverScale=Math.max(width/bitmap.width,Math.max(width*900/1440,height)/bitmap.height);const fitScale=height/bitmap.height;const scale=coverScale+(fitScale-coverScale)*framing;const drawWidth=bitmap.width*scale,drawHeight=bitmap.height*scale;const left=(width-drawWidth)/2;const entry=frames[chosen];context.globalAlpha=1;context.fillStyle=entry.left;context.fillRect(0,0,width/2,height);context.fillStyle=entry.right;context.fillRect(width/2,0,width/2,height);context.drawImage(bitmap,left,0,drawWidth,drawHeight);const next=cached(lower+1);if(next&&chosen===lower){context.globalAlpha=blend;context.drawImage(next,left,0,drawWidth,drawHeight);context.globalAlpha=1;}if(left>0){const feather=drawWidth*.06;for(const [position,color,reverse] of [[left,entry.left,false],[left+drawWidth-feather,entry.right,true]]){const gradient=context.createLinearGradient(position,0,position+feather,0);gradient.addColorStop(reverse?1:0,color);gradient.addColorStop(reverse?0:1,'transparent');context.fillStyle=gradient;context.fillRect(position,0,feather,height);}}}
-async function captureFallback(source){
-  mode='capturing';
-  const video=document.createElement('video');video.crossOrigin='anonymous';video.muted=true;video.playsInline=true;video.style.cssText='position:fixed;bottom:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.append(video);
-  const loaded=new Promise((resolve,reject)=>{video.addEventListener('loadeddata',resolve,{once:true});video.addEventListener('error',reject,{once:true});});
-  video.src=source;await loaded;video.defaultPlaybackRate=.5;video.playbackRate=.5;
-  if(!video.requestVideoFrameCallback)throw Error('Frame capture unavailable');
-  const capture=document.createElement('canvas');capture.width=video.videoWidth;capture.height=video.videoHeight;const drawing=capture.getContext('2d',{willReadFrequently:true});const pending=new Set();const capturing=new Set();
-  const save=index=>{if(frames[index]||capturing.has(index))return Promise.resolve();capturing.add(index);drawing.drawImage(video,0,0);const edges=edgeColors(drawing,capture.width,capture.height);const task=new Promise((resolve,reject)=>capture.toBlob(blob=>{capturing.delete(index);if(blob){readyFrame(index,{blob,...edges});resolve();}else reject(Error('JPEG capture failed'));},'image/jpeg',.88));pending.add(task);task.finally(()=>pending.delete(task));return task;};
-  await save(0);let callbackId;
-  const next=()=>{callbackId=video.requestVideoFrameCallback((time,metadata)=>{save(Math.min(240,Math.round(metadata.mediaTime*24)));if(!video.ended)next();});};
-  const ended=new Promise(resolve=>video.addEventListener('ended',resolve,{once:true}));next();await video.play();await ended;video.cancelVideoFrameCallback(callbackId);await Promise.all([...pending]);
-  const missing=Array.from({length:241},(_,index)=>index).filter(index=>!frames[index]);
-  for(const index of missing){await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{video.removeEventListener('seeked',finish);reject(Error('Capture seek timed out at '+index));},5000);const finish=()=>{clearTimeout(timeout);resolve();};video.addEventListener('seeked',finish,{once:true});video.currentTime=Math.min(video.duration-.001,(index+.2)/24);});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await save(index);}
-  video.remove();
-}
-function edgeColors(drawing,width,height){const average=left=>{const bytes=drawing.getImageData(left,0,4,height).data;const rgb=[0,0,0];for(let position=0;position<bytes.length;position+=4)for(let channel=0;channel<3;channel++)rgb[channel]+=bytes[position+channel];return 'rgb('+rgb.map(value=>Math.round(value/(bytes.length/4))).join(',')+')';};return {left:average(0),right:average(width-4)};}
-async function loadMovie(source){
-  if(!window.VideoDecoder||!window.Worker||!window.OffscreenCanvas||!window.ReadableStream)return captureFallback(source);
-  await script('https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js');
-  const workerSource=`const edgeColors=${edgeColors.toString()};let queue=[],busy=false;onmessage=event=>{queue.push(event.data);run();};async function run(){if(busy||!queue.length)return;busy=true;const {frame,index,time}=queue.shift();try{const canvas=new OffscreenCanvas(frame.displayWidth,frame.displayHeight);const drawing=canvas.getContext('2d',{willReadFrequently:true});drawing.drawImage(frame,0,0);frame.close();const edges=edgeColors(drawing,canvas.width,canvas.height);const blob=await canvas.convertToBlob({type:'image/jpeg',quality:.88});postMessage({index,time,blob,...edges});}catch(error){frame.close();postMessage({error:String(error)});}busy=false;run();}`;
-  const workerUrl=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));const workerCount=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));const workers=Array.from({length:workerCount},()=>new Worker(workerUrl));URL.revokeObjectURL(workerUrl);
-  const pending=workers.map(()=>0);let decoder,offset=0,ended=false,flushed=false,frameIndex=0,failed=false;const chunks=[];const demux=MP4Box.createFile();
-  const fail=error=>{if(failed)return;failed=true;workers.forEach(worker=>worker.terminate());try{decoder?.close();}catch{}mode='video-error';captureFallback(source).catch(()=>{mode='original-still';window.novuVideoError=String(error);});};
-  const pump=()=>{if(!decoder||failed)return;while(chunks.length&&decoder.decodeQueueSize<4&&pending.every(count=>count<3)){decoder.decode(chunks.shift());}if(ended&&!chunks.length&&!flushed){flushed=true;decoder.flush().catch(fail);}};
-  workers.forEach((worker,index)=>{worker.onmessage=event=>{pending[index]--;if(event.data.error)return fail(event.data.error);readyFrame(event.data.index,event.data);pump();};worker.onerror=fail;});
-  demux.onError=fail;demux.onReady=info=>{try{const trackInfo=info.videoTracks[0];const trackBox=demux.getTrackById(trackInfo.id);const entry=trackBox.mdia.minf.stbl.stsd.entries[0];const stream=new DataStream(undefined,0,DataStream.BIG_ENDIAN);entry.avcC.write(stream);decoder=new VideoDecoder({output:frame=>{const index=frameIndex++;const worker=index%workerCount;pending[worker]++;workers[worker].postMessage({frame,index,time:frame.timestamp},[frame]);pump();},error:fail});decoder.addEventListener('dequeue',pump);decoder.configure({codec:trackInfo.codec,codedWidth:trackInfo.video.width,codedHeight:trackInfo.video.height,description:new Uint8Array(stream.buffer,8),hardwareAcceleration:'prefer-software'});demux.setExtractionOptions(trackInfo.id,null,{nbSamples:12});demux.start();}catch(error){fail(error);}};
-  demux.onSamples=(trackId,user,samples)=>{samples.forEach(sample=>chunks.push(new EncodedVideoChunk({type:sample.is_sync?'key':'delta',timestamp:sample.cts/sample.timescale*1e6,duration:sample.duration/sample.timescale*1e6,data:sample.data})));pump();};
-  try{const response=await fetch(source,{mode:'cors'});if(!response.ok)throw Error('Video HTTP '+response.status);const reader=response.body.getReader();for(;;){const {done,value}=await reader.read();if(done)break;const buffer=value.buffer.slice(value.byteOffset,value.byteOffset+value.byteLength);buffer.fileStart=offset;offset+=buffer.byteLength;demux.appendBuffer(buffer);}demux.flush();ended=true;pump();}catch(error){fail(error);}
-}
-if(videoSource&&!mobile.matches&&!reduced.matches)loadMovie(videoSource).catch(error=>{window.novuVideoError=String(error);});
+if (!reduced.matches && window.Lenis) lenis = new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1});
 reduced.addEventListener('change',()=>location.reload());mobile.addEventListener('change',sizePage);
 })();
 </script>
