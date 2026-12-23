@@ -15,12 +15,12 @@ let width = innerWidth, height = innerHeight;
 const colors = ['#fed766','#6883ba','#cd2d76','#f5d3e3','#b0e298','#3d3b8e'];
 const moods = ['Con actitud','Con tu gente','Con curiosidad','Con buena leche'];
 const backgrounds = ['#fed766','#f5d3e3','#b0e298','#c5d3ef'];
-const assets = ['mascot-malote-3.jpg','rochele-3d/selfie.webp','rochele-3d/hablando.webp','rochele-3d/ganaste.webp'];
+const assets = ['/assets/inicio/media/mascot-malote-3.webp','/artifacts/brand-kit/img/rochele-3d/selfie.webp','/artifacts/brand-kit/img/rochele-3d/hablando.webp','/artifacts/brand-kit/img/rochele-3d/ganaste.webp'];
 const wheel = document.querySelector('.wheel');
 const finalBubbles=document.querySelector('.allBulles');finalBubbles.textContent='';const bubbleSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');bubbleSvg.setAttribute('viewBox','0 0 1400 600');bubbleSvg.setAttribute('preserveAspectRatio','none');[[120,140,22],[260,420,10],[400,90,14],[540,500,26],[700,200,9],[860,460,18],[980,110,12],[1120,380,24],[1260,180,10],[1330,520,16],[620,330,7],[200,300,13]].forEach(([horizontal,vertical,radius])=>{const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx',horizontal);circle.setAttribute('cy',vertical);circle.setAttribute('r',radius);circle.setAttribute('fill','none');circle.setAttribute('stroke','#2c2a66');circle.setAttribute('stroke-width','1.5');bubbleSvg.append(circle);});finalBubbles.append(bubbleSvg);
 for (let index = 0; index < 8; index++) {
   const step = document.createElement('div'); step.className = 'step'; step.style.transform = `rotate(${45*index}deg)`;
-  step.innerHTML = `<div class="stepChild"><div class="half left"><div class="art"><img src="/artifacts/brand-kit/img/${assets[index%4]}" alt=""></div></div><div class="half right"><div class="art"><img src="/artifacts/brand-kit/img/${assets[(index+1)%4]}" alt=""></div></div></div>`; wheel.append(step);
+  step.innerHTML = `<div class="stepChild"><div class="half left"><div class="art"><img src="${assets[index%4]}" alt=""></div></div><div class="half right"><div class="art"><img src="${assets[(index+1)%4]}" alt=""></div></div></div>`; wheel.append(step);
 }
 document.querySelectorAll('.rainbow').forEach(block => {
   [...block.childNodes].forEach(node => { if (node.nodeType !== Node.TEXT_NODE) return; const fragment = document.createDocumentFragment(); [...node.textContent].forEach((letter,index) => { const span = document.createElement('span');span.textContent = letter === ' ' ? '\u00a0' : letter;span.style.color = colors[index%6];fragment.append(span); });node.replaceWith(fragment); });

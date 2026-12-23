@@ -2,18 +2,18 @@
 // de 8 cuadros y conserva como máximo cuatro grupos alrededor del gesto.
 export async function openFrames(video, wake, recover) {
   if (!window.VideoDecoder) throw Error('VideoDecoder unavailable');
-  const index=await fetch('/beneficios/media/recorrido.json').then(r=>r.json());
+  const index=await fetch(video.src.replace(/\.mp4$/,'.json')).then(r=>r.json());
   const {group,offsets,codec,description}=index;
   const config={codec,description:new Uint8Array(description),
     optimizeForLatency:true,hardwareAcceleration:'prefer-software'};
   if (!(await VideoDecoder.isConfigSupported(config)).supported) throw Error('Codec unavailable');
-  const response=await fetch(video.currentSrc||video.src);
+  const response=await fetch(video.src);
   if (!response.ok) throw Error('Video unavailable');
   const data=new Uint8Array(offsets.at(-1));
   const reader=response.body.getReader();
   const canvas=document.createElement('canvas');
-  canvas.width=960;
-  canvas.height=800;
+  canvas.width=video.width;
+  canvas.height=video.height;
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',video.getAttribute('aria-label'));
   const ctx=canvas.getContext('2d',{alpha:false});

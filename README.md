@@ -26,7 +26,7 @@ Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/
 
 ## Video de Beneficios
 
-El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 960 × 800 a 48 fps, un índice de fotogramas y una portada. Las coordenadas de la etiqueta corresponden a este máster.
+El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 960 × 800 a 48 fps, un índice de fotogramas y una portada. Las coordenadas de la etiqueta corresponden a este máster. Tras esa exportación, prepare-light.py genera la versión móvil de 576 × 480 con la misma duración y los mismos 480 cuadros.
 
 El desplazamiento controla la apertura de la caja y el llenado del vaso en ambos sentidos. El último fotograma se recorta en un segundo canvas para separar el vaso del fondo y mostrar las cinco características de Lechero. El contorno de film.js corresponde al encuadre de 960 × 800. WebCodecs decodifica grupos independientes de ocho fotogramas del mismo MP4 y conserva hasta cuatro grupos cercanos. Si el navegador no lo admite, se usa la posición de reproducción del video. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
 
@@ -38,19 +38,37 @@ uv run --with av --with opencv-python-headless --with imageio-ffmpeg tools/prepa
 
 ## Recorrido de Rochele
 
-El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil y con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
+El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil se carga una hoja al inicio y dos más al desplazar. Con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
 
-El archivo `assets/inicio/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio carga 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
+El archivo `assets/inicio/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio mantiene hasta cinco de las 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
 
-Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motion.png` para calcular las posiciones intermedias de cada fotograma al ritmo de refresco de la pantalla. Sin WebGL 2 se usa mezcla de imágenes en Canvas 2D. Al detenerse, se recupera el detalle del MP4 original. La interpolación se aplica únicamente al recorrido.
+Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motion.png` para calcular las posiciones intermedias de cada fotograma al ritmo de refresco de la pantalla. Sin WebGL 2 se usa mezcla de imágenes en Canvas 2D. La portada usa entrada.webp. Al detenerse después de desplazar, el detalle se obtiene del recorte detalle.mp4 de 960 × 1080. El archivo 4K se reserva para el tráiler. La interpolación se aplica únicamente al recorrido.
 
 Para regenerar las hojas y los mapas con un vídeo del mismo formato, desde la raíz del repositorio:
 
 ```sh
-uv run --with av --with opencv-python-headless tools/prepare-orbit.py
+uv run --with opencv-python-headless tools/prepare-orbit.py
 ```
 
 Al sustituir el vídeo también deben actualizarse los tres retratos de `media/`.
+
+## Rendimiento
+
+Tras actualizar los medios de origen o las importaciones de Three.js, regenera los archivos derivados desde la raíz.
+
+```sh
+uv run --with av --with imageio-ffmpeg tools/prepare-light.py
+sh tools/build-three.sh
+```
+
+Con Chrome instalado y el servidor local en el puerto 4177, ejecuta las pruebas en contextos nuevos de Playwright.
+
+```sh
+npm install --prefix /tmp/lechero-tests playwright@1.62.1
+NODE_PATH=/tmp/lechero-tests/node_modules node tools/performance.cjs
+```
+
+El límite de carga suma los cuerpos de las respuestas completadas hasta 2,2 segundos después del evento load, en KiB y sin compresión HTTP. Se comprueban también la galería, el recorrido de ida y vuelta del vaso, los triángulos dibujados en Planes, la pausa, el cambio de plan, la fila final y el inicio de la escena de Rochele. Los cuadros dibujados son una señal de regresión y dependen del equipo.
 
 ## Límites actuales
 

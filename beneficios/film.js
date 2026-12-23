@@ -171,6 +171,11 @@ function standardVideo(){
 }
 function init(){
   if(motion.matches||navigator.connection?.saveData)return;
+  if(matchMedia('(max-width: 600px), (max-height: 520px)').matches){
+    video.src='/beneficios/media/movil.mp4';
+    video.width=576;
+    video.height=480;
+  }
   video.controls=false;
   controls.hidden=false;
   journey.classList.add('scrub');
