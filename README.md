@@ -14,7 +14,10 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 ## Contenido
 
-- [Home](artifacts/prompt-lab/novu/): recorrido de Rochele, tráiler 4K y carrusel de seis retratos.
+- [Web integrada](artifacts/prompt-lab/novu/): Inicio con la órbita de Rochele, [Beneficios](artifacts/prompt-lab/novu/#beneficios), [Planes](artifacts/prompt-lab/novu/#planes) y [Rochele](artifacts/prompt-lab/novu/#rochele) con las poses y la galería.
+
+Se conservan las exploraciones independientes como referencia.
+
 - [Beneficios](artifacts/prompt-lab/benefits-film/): versión actual con imágenes estáticas.
 - [Planes](artifacts/prompt-lab/sunfizz/): prototipo de geometría y carrusel.
 - [Rochele](artifacts/prompt-lab/moo-moo/): experiencia independiente.
@@ -26,7 +29,17 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos y vuelve al inicio. En móvil y con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler 4K» reproduce el MP4 con audio en ambos modos.
 
-El archivo `artifacts/prompt-lab/novu/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. Para desplazar la escena, `recorrido.js` carga hasta cuatro hojas WebP de `media/scroll/` a la vez. Cada hoja contiene nueve cuadros de 1280 × 720 en una cuadrícula de 3 × 3, en orden de lectura. Al detenerse, se busca el fotograma correspondiente en el MP4. Para cambiar de toma hay que sustituir también las hojas y los tres retratos de `media/`.
+El archivo `artifacts/prompt-lab/novu/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio carga 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
+
+Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motion.png` para calcular las posiciones intermedias de cada fotograma al ritmo de refresco de la pantalla. Sin WebGL 2 se usa mezcla de imágenes en Canvas 2D. Al detenerse, se recupera el detalle del MP4 original. La interpolación se aplica únicamente al recorrido.
+
+Para regenerar las hojas y los mapas con un vídeo del mismo formato, desde la raíz del repositorio:
+
+```sh
+uv run --with opencv-python-headless tools/prepare-orbit.py
+```
+
+Al sustituir el vídeo también deben actualizarse los tres retratos de `media/`.
 
 ## Límites actuales
 

@@ -1,7 +1,7 @@
-// Una hoja WebP agrupa nueve fotogramas consecutivos de 1280 × 720.
+// Una hoja WebP agrupa 16 recortes consecutivos de 480 × 540.
 // El MP4 aporta el detalle al detenerse, sin depender de búsquedas durante el giro.
 function recorridoRochele(canvas, source) {
-  const ctx = canvas.getContext('2d');
+
   const sheets = new Map();
   const movie = document.createElement('video');
   movie.muted = true;
@@ -30,90 +30,133 @@ function recorridoRochele(canvas, source) {
   let painted = '', desired = -1, settled = 0, failed = false;
   movie.addEventListener('error', () => { failed = true; });
 
-  function sheet(index) {
-    if (index < 0 || index > Math.floor(last / 9)) return;
-    let entry = sheets.get(index);
-    if (!entry) {
-      const image = new Image();
-      entry = { image, ready: false };
-      image.decoding = 'async';
-      image.src = 'media/scroll/' + index + '.webp';
-      image.decode().then(() => { entry.ready = true; }).catch(() => {});
-    }
-    sheets.delete(index);
-    sheets.set(index, entry);
-    if (sheets.size > 4) sheets.delete(sheets.keys().next().value);
-    return entry.ready ? entry.image : null;
-  }
-
   const clamp = n => Math.min(1, Math.max(0, n));
-  function ease(t) {
-    const x = clamp(t);
-    return x*x*(3-2*x);
-  }
+  const ease = n => clamp(n)**2 * (3-2*clamp(n));
+  const layer = canvas.parentElement;
+  const detail = layer.querySelector('.detail');
+  let renderer, ctx, lastSize, lastDetail = -1;
+  let generation = 0, loading = 0;
+  const queue = new Set();
 
-  // Extiende solo el fondo del estudio para dejar sitio al texto y a la marca.
-  function draw(image, frame, t) {
-    const width = canvas.width, height = canvas.height;
-    const pull = ease((t-.11)/.39), pan = ease((t-.68)/.215);
-    const h = Math.round(Math.min(height*1.13,width*.97)*(1-pull) + Math.min(height*.84,width*.83)*pull);
-    const w = Math.round(h*16/9);
-    const x = Math.round(width*(.5-.21*pull+.405*pan)-w/2);
-    const y = Math.round(Math.min(height*.29,width*.191)*(1-pull)+(height-h)*.47*pull);
-    const video = image === movie;
-    const sw = video ? movie.videoWidth : 1280, sh = video ? movie.videoHeight : 720;
-    const sx = video ? 0 : (frame%3)*sw, sy = video ? 0 : Math.floor(frame%9/3)*sh;
-    function strip(left, size, dx, dw) {
-      if (dw <= 0) return;
-      ctx.drawImage(image,left,sy,size,sh,dx,y,dw,h);
-      if (y > 0) ctx.drawImage(image,left,sy,size,2,dx,0,dw,y);
-      if (y+h < height) ctx.drawImage(image,left,sy+sh-2,size,2,dx,y+h,dw,height-y-h);
+  // Priorizar el tramo solicitado. Cargar el resto de dos en dos para evitar
+  // volver a decodificar las hojas al invertir el desplazamiento.
+  function pump() {
+    while (loading < 2 && queue.size) {
+      const id = queue.values().next().value;
+      const token = generation;
+      queue.delete(id);
+      loading++;
+      sheets.set(id,null);
+      const img = new Image();
+      img.src = 'media/scroll/' + (id === 'motion' ? 'motion.png' : id+'.webp');
+      img.decode().then(() => {
+        if (token !== generation) return;
+        sheets.set(id,img);
+        if (renderer && window.requestIdleCallback) {
+          requestIdleCallback(() => {
+            if (token === generation) renderer?.warm(img);
+          });
+        }
+      }).catch(() => {
+        // Si una hoja falla se mantiene la toma más cercana y el MP4 en reposo.
+      }).finally(() => {
+        if (token !== generation) return;
+        loading--;
+        pump();
+      });
     }
-    strip(sx,sw,x,w);
-    strip(sx,2,0,x);
-    strip(sx+sw-2,2,x+w,width-x-w);
+  }
+  function prepare(index) {
+    if (!sheets.size) {
+      queue.add(index);
+      queue.add('motion');
+      for(let i=0;i<15;i++) queue.add(i);
+    }
+    if (queue.has(index)) {
+      const pending = [...queue];
+      queue.clear();
+      queue.add(index);
+      pending.forEach(id=>queue.add(id));
+    }
+    pump();
   }
 
+  function place(t) {
+    const width = innerWidth, height = innerHeight;
+    const pull = ease((t-.066)/.326), pan = ease((t-.68)/.215);
+    const h = Math.min(height*1.13,width*.97)*(1-pull) + Math.min(height*.84,width*.83)*pull;
+    const x = width*(.5-.21*pull+.405*pan) - h*4/9;
+    const y = Math.min(height*.29,width*.191)*(1-pull)+(height-h)*.47*pull;
+    layer.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+(h/1080)+')';
+  }
+  function draw2D(image,n,opacity) {
+    ctx.globalAlpha = opacity;
+    ctx.drawImage(image,n%4*480,Math.floor(n%16/4)*540,480,540,0,0,canvas.width,canvas.height);
+  }
   function render(position, target) {
     const n = Math.round(position), now = performance.now();
-    if (n !== desired) { desired = n; settled = now+150; }
-    const index = Math.floor(n/9);
-    const image = sheet(index);
-    const dir = target < position ? -1 : 1;
-    sheet(index+dir);
-    if (n%9 < 2 || n%9 > 6) sheet(index-dir);
-    let high = false;
-    if (!failed && now >= settled && Math.abs(position-target) < .05) {
-      loadMovie();
-      if (movie.readyState >= 1 && !movie.seeking) {
-        const time = (n+.25)/24;
-        if (Math.abs(movie.currentTime-time) > .015) movie.currentTime = time;
-        else high = movie.readyState >= 2;
+    const size = innerWidth+'x'+innerHeight;
+    if (lastDetail>=0 && Math.abs(position-target)>.03) {
+      detail.classList.remove('sharp');
+      lastDetail = -1;
+      settled = now + 160;
+    }
+    if (n!==desired || lastSize!==size) {
+      settled = now+160;
+      desired=n;
+      lastSize=size;
+      lastDetail=-1;
+      detail.classList.remove('sharp');
+    }
+    if (renderer === undefined) {
+      renderer = createOrbitRenderer(canvas);
+      if (!renderer) ctx=canvas.getContext('2d');
+    }
+    prepare(Math.floor(n/16));
+    // No volver a pintar una escena inmóvil ni buscar otro cuadro en el MP4.
+    if (lastDetail===n && position===target) return;
+    const base=Math.floor(position);
+    let first=sheets.get(Math.floor(base/16));
+    let second=sheets.get(Math.floor(Math.ceil(position)/16));
+    const map=sheets.get('motion');
+    const key=[position.toFixed(3),size,!!map,!!first,!!second].join(':');
+    if (key!==painted && (first || second)) {
+      const start=first ? base : base+1;
+      const mix=first && second ? position-base : 0;
+      first ||= second;
+      second ||= first;
+      place(position/last);
+      if (renderer) renderer.draw(first,second,map,start,mix);
+      else {
+        draw2D(first,start,1);
+        if (mix) draw2D(second,start+1,mix);
       }
+      painted=key;
+      document.body.classList.add('scene-on');
     }
-    if (!high && !image) return;
-    const base = Math.floor(position);
-    const blend = high ? 0 : Math.round((position-base)*100)/100;
-    const left = blend ? sheet(Math.floor(base/9)) : null;
-    const right = blend ? sheet(Math.floor((base+1)/9)) : null;
-    const interpolate = left && right;
-    const key = [high,n,interpolate ? position.toFixed(2) : '',canvas.width,canvas.height].join(':');
-    if (painted === key) return;
-    if (interpolate) {
-      draw(left,base,position/last);
-      ctx.globalAlpha = blend;
-      draw(right,base+1,position/last);
-      ctx.globalAlpha = 1;
-    } else {
-      draw(high ? movie : image,n,n/last);
-    }
-    painted = key;
+    if (failed || now<settled || Math.abs(position-target)>.03 || lastDetail===n) return;
+    loadMovie();
+    if (movie.readyState<1 || movie.seeking) return;
+    const time=(n+.25)/24;
+    if (Math.abs(movie.currentTime-time)>.015) { movie.currentTime=time; return; }
+    if (movie.readyState<2) return;
+    place(position/last);
+    detail.getContext('2d').drawImage(movie,960,0,1920,2160,0,0,detail.width,detail.height);
+    detail.classList.add('sharp');
+    lastDetail=n;
     document.body.classList.add('scene-on');
   }
 
   function reset() {
     painted = '';
     document.body.classList.remove('scene-on');
+    generation++;
+    loading=0;
+    lastDetail=-1;
+    desired=-1;
+    queue.clear();
+    renderer?.clear();
+    detail.classList.remove("sharp");
     sheets.clear();
     request?.abort();
     request = null;
