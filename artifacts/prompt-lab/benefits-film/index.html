@@ -12,11 +12,16 @@
 html [hidden]{display:none!important}.still-reference{display:block}.still-reference img{height:auto}
 </style><link rel="stylesheet" href="../navbar.css"><link rel="stylesheet" href="film.css"></head><body>
 <a class="skip" href="#scene-0">Saltar a los beneficios</a>
-<script src="../navbar.js" data-page="benefits-film"></script><div class="scene-tools"><nav class="scene-nav" aria-label="Escenas de beneficios"><a href="#scene-0">Conserva</a><a href="#scene-1">Recupera</a><a href="#scene-2">Recibe</a></nav><details class="conditions"><summary>Condiciones</summary><p>Los créditos no vencen; para usarlos necesitas suscripción activa. Si el sorteo no alcanza la meta al cerrar, se devuelve el total de créditos de participación, no soles. Desde que el vendedor marca la entrega tienes 3 días para confirmar o reclamar; sin respuesta se confirma automáticamente. Un administrador resuelve las disputas. Participar no garantiza ganar.</p></details><button class="primary-next" type="button" hidden>Descubre</button></div>
+<script src="../navbar.js" data-page="benefits-film"></script><div class="scene-tools">
+<div class="audience" role="group" aria-label="¿Qué quieres hacer?">
+  <button aria-pressed="true">Organizar</button>
+  <button aria-pressed="false">Participar</button>
+</div>
+<nav class="scene-nav" aria-label="Escenas de beneficios"><a href="#scene-0">Conserva</a><a href="#scene-1">Recupera</a><a href="#scene-2">Recibe</a></nav><details class="conditions"><summary>Condiciones</summary><p>Los créditos no vencen; para usarlos necesitas suscripción activa. Si el sorteo no alcanza la meta al cerrar, se devuelve el total de créditos de participación, no soles. Desde que el vendedor marca la entrega tienes 3 días para confirmar o reclamar; sin respuesta se confirma automáticamente. Un administrador resuelve las disputas. Participar no garantiza ganar.</p></details><button class="primary-next" aria-label="Siguiente escena" type="button" hidden>Descubre</button></div>
 <main class="track"><div class="stage"><canvas aria-hidden="true"></canvas><p class="notice"></p><div class="cards">
-<section class="card" id="scene-0" tabindex="-1"><h1><span class="ln">TU SUERTE,</span><span class="ln">SIN APURO.</span></h1><p class="sentence ln">Tus lechazos no vencen. Tú eliges cuándo participar.</p><img class="still-reference" src="media/still-0.webp" alt="Caja de leche Lecheros y vaso vacío" width="1280" height="720"></section>
+<section class="card" id="scene-0" tabindex="-1"><h1><span class="ln">TU SUERTE,</span><span class="ln">SIN APURO.</span></h1><p class="sentence ln">Desliza el feed, elige un premio y decide cuántos lechazos usar. No vencen y puedes usarlos con tu suscripción activa.</p><img class="still-reference" src="media/still-0.webp" alt="Caja de leche Lecheros y vaso vacío" width="1280" height="720"></section>
 <section class="card" id="scene-1" tabindex="-1"><h2><span class="ln">SI NO LLEGA,</span><span class="ln">VUELVEN.</span></h2><p class="sentence ln">Si el sorteo no alcanza la meta al cerrar, recuperas tus lechazos.</p><div class="stats"><div class="ln"><strong>0</strong><span>Vencimiento de créditos</span></div><div class="ln"><strong>100%</strong><span>Devuelto si no llega a la meta</span></div><div class="ln"><strong>3 DÍAS</strong><span>Para confirmar o reclamar</span></div></div><img class="still-reference" src="media/still-120.webp" alt="La leche cae al vaso" width="1280" height="720"></section>
-<section class="card" id="scene-2" tabindex="-1"><h2><span class="ln">RECIBE.</span><span class="ln">CONFIRMA.</span></h2><p class="sentence ln">El vendedor cobra después de confirmar la entrega.</p><div class="actions"><a class="button ln" href="../sunfizz/">Ver planes</a><a class="ln" href="#scene-0">Volver al inicio</a></div><img class="still-reference" src="media/still-239.webp" alt="Vaso lleno de leche" width="1280" height="720"></section>
+<section class="card" id="scene-2" tabindex="-1"><h2><span class="ln">RECIBE.</span><span class="ln">CONFIRMA.</span></h2><p class="sentence ln">Si ganas, tienes tres días desde el aviso de entrega para confirmar o reclamar. El vendedor cobra cuando se confirma la entrega.</p><div class="actions"><a class="button ln" href="../sunfizz/">Ver planes</a><a class="ln" href="#scene-0">Volver al inicio</a></div><img class="still-reference" src="media/still-239.webp" alt="Vaso lleno de leche" width="1280" height="720"></section>
 </div><div class="base"><span class="counter" aria-label="Escena actual">01 / 03</span><span class="hint">Desliza para descubrir</span><div class="progress" aria-hidden="true"><span></span></div></div></div></main>
 <script src="film.js"></script>
 <script>
@@ -33,13 +38,42 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const cards=[...document.querySelectorAll('.card')],links=[...document.querySelectorAll('.scene-nav a')];
 const stage=document.querySelector('.stage'),nextButton=document.querySelector('.primary-next');
 let frameRequest=0,previousTime=0,current=0,target=0,progress=0,previousProgress=0,direction=1,dirty=true,pendingFocus=null;
+const organizer=[
+  ['Publica','Tú también','puedes sortear','Organiza un sorteo para tu comunidad desde el celular. En tu perfil, toca «Crear sorteo», publica el premio y cuéntales cómo participar.'],
+  ['Sigue la meta','Mira cómo','se llena el vaso','En «Mis sorteos» ves la meta y el tiempo que queda. Si van 80 de 100 lechazos, avisa a tu comunidad que faltan 20 para sortear el premio.'],
+  ['Entrega','Entrega','y cobra','En «Por entregar» ves qué premio debes entregar, a quién y para cuándo. Cuando se confirma la entrega, cobras en soles.']
+];
+const participant=cards.map((card,i)=>[links[i].textContent,
+  ...Array.from(card.querySelectorAll('h1 span,h2 span'),el=>el.textContent),
+  card.querySelector('.sentence').textContent]);
+const modes=[...document.querySelectorAll('.audience button')];
+function chooseAudience(index){
+  modes.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  const content=index===0?organizer:participant;
+  cards.forEach((card,i)=>{
+    const [nav,first,second,text]=content[i];
+    links[i].textContent=nav;
+    const lines=card.querySelectorAll('h1 span,h2 span');
+    lines[0].textContent=first.toUpperCase();
+    lines[1].textContent=second.toUpperCase();
+    card.querySelector('.sentence').textContent=text;
+  });
+  cards[1].querySelector('.stats').hidden=index===0;
+  const action=cards[2].querySelector('.button');
+  action.textContent=index===0?'Ver cómo participan':'Ver planes';
+  action.href=index===0?'../moo-moo/#demo':'../sunfizz/';
+}
+modes.forEach((button,i)=>button.onclick=()=>chooseAudience(i));
+chooseAudience(0);
 const film=createMilkFilm(document.querySelector('canvas'),()=>{dirty=true;schedule();});
 function update(time){
 frameRequest=0;const delta=previousTime?Math.min((time-previousTime)/1000,.05):0;previousTime=time;const before=current;
 current=motion.matches?target:current+(target-current)*(1-Math.exp(-delta/.1));if(Math.abs(target-current)<.0004)current=target;
 progress=motion.matches?Math.round(mapScroll(current)):mapScroll(current);if(progress!==previousProgress)direction=progress>previousProgress?1:-1;previousProgress=progress;
 cards.forEach((card,scene)=>{const visible=Math.abs(progress-scene)<.46;card.toggleAttribute('data-visible',visible);card.inert=!visible;card.querySelectorAll('.ln').forEach((element,order)=>{const timing=textTiming(progress,scene,order,motion.matches);element.style.opacity=timing.opacity;element.style.transform='translateY('+timing.translate+'px)';element.style.filter=timing.blur>.001?'blur('+timing.blur+'px)':'none';});});
-const scene=Math.round(progress);document.documentElement.dataset.scene=scene;links.forEach((link,index)=>index===scene?link.setAttribute('aria-current','step'):link.removeAttribute('aria-current'));document.querySelector('.counter').textContent=String(scene+1).padStart(2,'0')+' / 03';document.querySelector('.progress span').style.transform='scaleX('+clamp(current/3.4)+')';document.querySelector('.hint').textContent=current>3.1?'':'Desliza para descubrir';nextButton.textContent=scene===2?'Volver al inicio':'Siguiente escena';
+const scene=Math.round(progress);document.documentElement.dataset.scene=scene;links.forEach((link,index)=>index===scene?link.setAttribute('aria-current','step'):link.removeAttribute('aria-current'));document.querySelector('.counter').textContent=String(scene+1).padStart(2,'0')+' / 03';document.querySelector('.progress span').style.transform='scaleX('+clamp(current/3.4)+')';document.querySelector('.hint').textContent=current>3.1?'':'Desliza para descubrir';const label=scene===2?'Volver al inicio':'Siguiente escena';
+nextButton.textContent=label;
+nextButton.setAttribute('aria-label',label);
 if(before!==current||dirty){film.paint(progress,direction,motion.matches);dirty=false;}
 if(pendingFocus!==null&&Math.abs(current-[0,1.5,3.4][pendingFocus])<.002){cards[pendingFocus].focus({preventScroll:true});pendingFocus=null;}
 if(current!==target)schedule();else previousTime=0;
