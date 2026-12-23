@@ -1,5 +1,11 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+// Sin WebGL, conservar la imagen estática, el scroll nativo y la demo.
+const canvas = document.createElement('canvas');
+const webgl = canvas.getContext('webgl2',{alpha:true,antialias:true});
+if(webgl) await startRochele();
+
+async function startRochele(){
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = motionPreference.matches;
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -24,7 +30,7 @@ const lenisTick = time => lenis?.raf(time*1000);
 function configureLenis(){gsap.ticker.remove(lenisTick);lenis?.destroy();lenis=undefined;if(!touch&&!reduced){lenis=new Lenis({lerp:.12});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(lenisTick);gsap.ticker.lagSmoothing(0);}}
 configureLenis();lenis?.stop();
 const demoSection=document.querySelector("#demo");
-const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+const renderer = new THREE.WebGLRenderer({canvas,context:webgl,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));renderer.toneMapping = THREE.ACESFilmicToneMapping;renderer.outputColorSpace = THREE.SRGBColorSpace;
 const size = width >=650 ? Math.min(900,Math.max(650,width/2)) : .9*width;
 renderer.setSize(size,size);
@@ -135,3 +141,5 @@ function updateMotionPreference(){
 motionPreference.addEventListener('change',updateMotionPreference);
 document.querySelector('.pause').disabled=reduced;
 if(reduced!==motionPreference.matches)updateMotionPreference();
+
+}
