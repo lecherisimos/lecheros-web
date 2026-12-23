@@ -98,5 +98,5 @@ export async function openFrames(video, wake, recover) {
     }
     shown=frame;
   }
-  return {draw,close};
+  return {draw,close,atEnd:()=>shown===offsets.length-2};
 }

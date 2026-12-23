@@ -30,7 +30,7 @@
       <button data-role="organizar" aria-pressed="true">Quiero organizar</button>
       <button data-role="participar" aria-pressed="false">Quiero participar</button>
     </div>
-    <h1 aria-live="polite">
+    <h1>
       <span data-copy="organizar">Tu comunidad,<br><em>tu sorteo.</em></span>
       <span data-copy="participar" hidden>¿Qué te gustaría<br><em>ganar?</em></span>
     </h1>
@@ -38,26 +38,37 @@
       <video muted playsinline preload="none" controls width="960" height="800"
         poster="/beneficios/media/portada.webp" src="/beneficios/media/recorrido.mp4"
         aria-label="Una caja de Lechero se abre y la leche llena el vaso del sorteo"></video>
+    </figure>
+    <canvas class="milk" width="400" height="470" aria-hidden="true"></canvas>
+    <div class="finale">
+      <h2>Todo en <em>Lechero.</em></h2>
+      <div class="orbit">
+        <span>Sorteos en video</span>
+        <span>1 lechazo = S/ 1</span>
+        <span>Metas a la vista</span>
+        <span>Lechazos sin vencimiento</span>
+        <span>Entrega con confirmación</span>
+      </div>
+    </div>
       <div class="controls" hidden>
         <button class="play" aria-label="Reproducir animación"><svg aria-hidden="true"><use href="#play"/></svg></button>
-        <input aria-label="Posición del video en segundos" type="range" min="0" max="10" step="0.01" value="0">
+        <input aria-label="Avance del recorrido" type="range" min="0" max="10" step="0.01" value="0">
         <output aria-hidden="true">Desliza ↓</output>
       </div>
-    </figure>
     <div class="reasons" data-copy="organizar">
       <article>
         <svg aria-hidden="true"><use href="#gift"/></svg>
         <h2>Elige el premio y la meta</h2>
-        <p>Muestra el premio en un video, fija la meta de lechazos y comparte el sorteo con tu comunidad desde tu celular.</p>
+        <p>Graba el premio, fija la meta de lechazos y comparte el sorteo con tu comunidad.</p>
       </article>
       <article>
         <svg aria-hidden="true"><use href="#glass"/></svg>
-        <h2>Sigue la meta sin contar a mano</h2>
-        <p>En «Mis sorteos» ves cuánto falta para llenar el vaso y cuánto tiempo queda. Cuando se llena, empieza el sorteo.</p>
+        <h2>Cada lechazo cuenta.</h2>
+        <p>En «Mis sorteos» ves cuánto tiempo queda y cuántos lechazos faltan. Cuando se llena el vaso, empieza el sorteo.</p>
       </article>
       <article>
         <svg aria-hidden="true"><use href="#shield"/></svg>
-        <h2>Coordina la entrega y cobra en soles</h2>
+        <h2>Entrega y cobra en soles.</h2>
         <p>La app te muestra quién ganó y hasta cuándo puedes entregar el premio. Cobras cuando se confirma la entrega.</p>
       </article>
       <a class="demo" href="/rochele?rol=organizar#demo">Probar cómo organizar <span aria-hidden="true">→</span></a>
@@ -71,12 +82,12 @@
       <article>
         <svg aria-hidden="true"><use href="#glass"/></svg>
         <h2>Decide cuántos lechazos usar</h2>
-        <p>Un lechazo equivale a S/ 1. Con tu suscripción activa, puedes repartirlos entre varios sorteos o guardarlos para después.</p>
+        <p>1 lechazo equivale a S/ 1. Con tu suscripción activa, repártelos entre varios sorteos o guárdalos para después.</p>
       </article>
       <article>
         <svg aria-hidden="true"><use href="#shield"/></svg>
-        <h2>Recupera tus lechazos si no hay sorteo</h2>
-        <p>Si el sorteo se cancela o cierra sin alcanzar la meta, todos tus lechazos vuelven a tu cuenta. Puedes usarlos en otro premio.</p>
+        <h2>Tus lechazos vuelven.</h2>
+        <p>Si el sorteo se cancela o termina sin llegar a la meta, recuperas todos tus lechazos para usarlos en otro sorteo.</p>
       </article>
       <a class="demo" href="/rochele?rol=participar#demo">Probar cómo participar <span aria-hidden="true">→</span></a>
       <a class="plans" href="/planes">Ver planes</a>

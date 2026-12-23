@@ -28,7 +28,7 @@ Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/
 
 El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 960 × 800 a 48 fps, un índice de fotogramas y una portada. Las coordenadas de la etiqueta corresponden a este máster.
 
-El desplazamiento controla la apertura de la caja y el llenado del vaso en ambos sentidos. WebCodecs decodifica grupos independientes de ocho fotogramas del mismo MP4 y conserva hasta cuatro grupos cercanos. Si el navegador no lo admite, se usa la posición de reproducción del video. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
+El desplazamiento controla la apertura de la caja y el llenado del vaso en ambos sentidos. El último fotograma se recorta en un segundo canvas para separar el vaso del fondo y mostrar las cinco características de Lechero. El contorno de film.js corresponde al encuadre de 960 × 800. WebCodecs decodifica grupos independientes de ocho fotogramas del mismo MP4 y conserva hasta cuatro grupos cercanos. Si el navegador no lo admite, se usa la posición de reproducción del video. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
 
 Para regenerar el video y la portada desde la raíz del proyecto
 
