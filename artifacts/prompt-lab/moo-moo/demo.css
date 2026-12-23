@@ -65,3 +65,6 @@ html.lenis{scroll-behavior:auto}
  .reading .sliderNav{opacity:0;visibility:hidden}
 }
 @media(max-width:375px){.header nav a{padding:10px 6px}}
+.try-demo{position:fixed;z-index:7;top:calc(var(--bar) + 15px);right:4vw;padding:10px 16px;border-radius:32px;background:white;color:#2c2a66;text-decoration:none;font:550 15px Fredoka;box-shadow:0 2px 0 #2c2a6622}
+.in-demo .try-demo{display:none}
+@media(max-width:600px){.try-demo{top:auto;bottom:14px;right:10px;font-size:13px;padding:10px}}

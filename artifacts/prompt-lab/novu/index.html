@@ -81,15 +81,11 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 </style>
 <link rel="stylesheet" href="secciones.css">
 <link rel="stylesheet" href="app.css">
-</head>
+<link rel="stylesheet" href="../navbar.css"></head>
 <body class="no-js">
 <a class="skip" href="#top">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
-<header class="topbar" aria-label="Navegación principal">
-<a class="brandmark" href="#top">Lecheros</a>
-<nav class="main-nav" aria-label="Secciones"><a href="#top" aria-current="page">Inicio</a><a href="../benefits-film/">Beneficios</a><a href="../sunfizz/">Planes</a><a href="../moo-moo/">Rochele</a></nav>
-<button class="get-app" data-dialog="availability-dialog">Descargar app <span>↓</span></button>
-</header>
+<script src="../navbar.js" data-page="novu"></script>
 <main>
 <div class="stage" id="top">
 <div class="scene" aria-hidden="true"><div class="orbit"><canvas width="960" height="1080"></canvas><canvas class="detail" width="1920" height="2160"></canvas></div><img class="scene-art" src="media/frente.webp" alt=""></div>
@@ -124,19 +120,13 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
   <video controls playsinline preload="none" aria-label="Rochele camina, gira y te saluda"></video>
   <button autofocus aria-label="Cerrar tráiler">×</button>
 </dialog>
-<dialog id="availability-dialog" aria-labelledby="app-heading">
-<button autofocus aria-label="Cerrar" class="close">×</button>
-<h2 id="app-heading">Descarga Lecheros</h2>
-<p>Elige tu dispositivo.</p>
-<div class="stores"><button aria-pressed="true" data-store="ios">iPhone</button><button aria-pressed="false" data-store="android">Android</button></div>
-<p class="store-status" aria-live="polite"></p>
-<a class="jump store-go" href="../moo-moo/#demo">Probar la demo →</a></dialog>
+
 <dialog id="legal-dialog"><h2>Información legal</h2><p>Los términos y la política de privacidad definitivos están pendientes de publicación. Esta demostración no permite registrarse, comprar lechazos ni participar en sorteos.</p><button autofocus>Cerrar</button></dialog>
 <noscript><style>.gallery-controls,.menu-button,.random,.key{display:none}.caption{transform:none}.hero-still{display:block}.hero-still{content:url('media/frente.webp')}@media(min-width:821px){.hero-still{display:none}.no-js .story{height:auto;padding:70px 8%;background:#f9f9f9}.no-js .stick{height:auto;overflow:visible;position:static}.no-js .panel,.no-js .panel:first-child{position:relative;left:auto;top:auto;width:auto;margin-bottom:60px}.no-js .panel-art{display:block;width:400px;height:400px;object-fit:contain;position:absolute;right:0;top:-30px}.no-js .panel p{max-width:45%}}</style></noscript>
 <script src="../moo-moo/vendor/lenis.min.js"></script>
 <script src="interpolacion.js"></script>
 <script src="recorrido.js"></script>
-<script src="app.js" defer></script>
+
 <script>
 (() => {
 'use strict';
@@ -190,12 +180,12 @@ document.addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if (event.code==='Space' && !event.target.closest('input,textarea,select,button,a,[contenteditable=true],dialog,[role=region]')) { event.preventDefault(); advance(); }
 });
-all('[data-dialog]').forEach(button => button.addEventListener('click',()=>{
+all('[data-dialog=legal-dialog]').forEach(button => button.addEventListener('click',()=>{
   lenis?.stop();
   select('#'+button.dataset.dialog).showModal();
 }));
 all('dialog').forEach(dialog=>dialog.addEventListener('close',()=>lenis?.start()));
-all('dialog').forEach(dialog => { dialog.querySelector('button').addEventListener('click',()=>dialog.close()); dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();}}); });
+all('dialog:not(#availability-dialog)').forEach(dialog => { dialog.querySelector('button').addEventListener('click',()=>dialog.close()); dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();}}); });
 const gallery = [ ['Rochele','01 · ORIGINAL','mascot-malote-3.jpg'],['Rebelde','02 · ACTITUD','avatar-rebel.jpg'],['Skater','03 · CALLE','avatar-skater.jpg'],['Diva','04 · ESTILO','avatar-diva.jpg'],['Sorpresa','05 · EXPRESIÓN','avatar-mindblown.jpg'],['Rochele','06 · RCH-02','rochele-3d/frente.webp'] ];
 const track = select('.track');
 track.replaceChildren();

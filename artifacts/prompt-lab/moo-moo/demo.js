@@ -68,6 +68,10 @@
   function showDemo() {
     if(location.hash==='#demo') window.scrollTo({top:demo.getBoundingClientRect().top+scrollY,behavior:'instant'});
   }
-  window.addEventListener('load',showDemo);
+  window.addEventListener('load',async ()=>{
+    if(location.hash!=='#demo') return;
+    await document.fonts.ready;
+    requestAnimationFrame(()=>requestAnimationFrame(showDemo));
+  });
   window.addEventListener('hashchange',showDemo);
 })();

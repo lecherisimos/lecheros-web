@@ -41,14 +41,6 @@ Portrait 9:16, 2160 × 3840 if supported. Reserve the upper 45 percent as comple
 Continue from the exact supplied first frame for 3.4 seconds. Lock the camera, glass, shadow, reflections, exposure, background and stream position to that frame. Start immediately with the incoming fluid already moving. From 0.0 to 2.6 seconds, the half-full tumbler fills to just below the rim. The stream tapers and separates, a small crown rises inward and a single final droplet makes ripples. From 2.6 to 3.4 seconds let the ripples settle, holding the final 0.3 seconds still. The carton stays out of frame. No cuts, zoom, new objects, overlays or text.
 ```
 
-## Sincronización con la página original
+## Integración actual
 
-El archivo `artifacts/prompt-lab/benefits-film/index.html` ya gestiona el scroll reversible, los tres textos, los saltos de escena y los dos encuadres. Revisa los seis PNG de `artifacts/rochele-film-keyframes/v2/` como referencia de composición y espacio para texto. La nueva secuencia usa la caja y el vaso como protagonistas.
-
-| Escena existente | Instante del video | Acción |
-| --- | --- | --- |
-| Conserva | Inicio | Caja cerrada |
-| Recupera | Empalme a los 6,6 s | Chorro continuo y vaso a la mitad |
-| Recibe | Final a los 10 s | Vaso lleno y superficie en reposo |
-
-Si produces una sola toma, córtala a los 6,6 s para alimentar los dos tramos del reproductor original. Exporta cada orientación como dos MP4 H.264 y tres imágenes de reposo. En el manifiesto `media-manifest`, completa `landscape` y `portrait` con las nuevas imágenes y dos entradas de `clips` por orientación. Cada entrada necesita `url`, `expectedFrames` con el recuento real y `dropFrames` con los índices que deban descartarse. Usa una lista vacía si ya eliminaste duplicados. El reproductor mezcla doce cuadros en el empalme. Revisa el resultado antes de activar `approved` en la versión pública. Las imágenes fijas se conservan para movimiento reducido.
+El máster recibido el 23 de diciembre contiene una sola toma. La página usa los 240 fotogramas y conserva las tres escenas originales. Consulta el [README](../README.md#video-de-beneficios) para regenerar el material web. Las indicaciones de dos clips anteriores se conservan como referencia para futuras producciones.

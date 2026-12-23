@@ -14,15 +14,25 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 ## Contenido
 
-El menú de [Inicio](artifacts/prompt-lab/novu/) lleva directamente a las páginas originales. Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
+Las cuatro páginas usan la misma barra fija de [navegación y descarga](artifacts/prompt-lab/navbar.js) con [estilos compartidos](artifacts/prompt-lab/navbar.css). Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
 
-- [Beneficios](artifacts/prompt-lab/benefits-film/) mantiene las tres escenas y el reproductor original con imágenes de referencia. [Prompt para producir los dos clips de leche](docs/prompt-beneficios-lecheros.md).
+- [Beneficios](artifacts/prompt-lab/benefits-film/) sincroniza el video del 23 de diciembre con el scroll en ambas direcciones.
 - [Planes](artifacts/prompt-lab/sunfizz/) abre el carrusel 3D de botellas con Entera al centro.
 - [Rochele](artifacts/prompt-lab/moo-moo/) conserva el carrusel y el recorrido circular. La [demo de la app](artifacts/prompt-lab/moo-moo/#demo) usa datos de prueba.
-- Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [app.js](artifacts/prompt-lab/novu/app.js). Hasta entonces el selector ofrece probar la demo.
+- Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](artifacts/prompt-lab/navbar.js). Hasta entonces el selector ofrece probar la demo.
 - [Portal](artifacts/prompt-lab/): navegación entre experiencias.
 - [Manual original completo](attachments/branding-lecheros.html): conserva exactamente los bytes recibidos y sus ocho imágenes.
 - [Manual ampliado](artifacts/brand-kit/branding-lecheros.html): recursos de marca y pack enlazado; no es idéntico al manual original.
+
+## Video de Beneficios
+
+El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El navegador carga hojas WebP de cuatro cuadros a 1280 × 720, mezcla cuadros contiguos y mantiene hasta siete hojas decodificadas. El recorrido es silencioso. En móvil se reencuadra el mismo material horizontal. Con movimiento reducido se usan tres fotogramas fijos.
+
+Para regenerar las hojas con un máster de las mismas características, ejecuta desde la raíz del proyecto
+
+```sh
+uv run --with opencv-python-headless tools/prepare-benefits.py artifacts/masters/beneficios-4k.mp4
+```
 
 ## Recorrido de Rochele
 
@@ -42,7 +52,7 @@ Al sustituir el vídeo también deben actualizarse los tres retratos de `media/`
 
 ## Límites actuales
 
-Las animaciones no están aprobadas. Beneficios usa imágenes, no una película generada. Los experimentos rechazados y los vídeos ajenos de diagnóstico no se incluyen.
+Las animaciones no están aprobadas. Los experimentos rechazados y los vídeos ajenos de diagnóstico no se incluyen.
 
 Los planes y precios son referencias de diseño pendientes de validación comercial. Esta web no procesa compras, suscripciones ni pagos. Publicar el código no activa GitHub Pages ni otro alojamiento.
 
