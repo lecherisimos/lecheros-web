@@ -75,7 +75,8 @@ function createMilkFilm(canvas, onReady) {
   function paint(progress,direction,reduced){
     const pos=Math.min(239,progress*119.5), n=Math.floor(pos), id=Math.floor(n/4);
     // Abrir el plano durante la rotura y acercarse al vaso después.
-    const open=Math.max(0,1-Math.abs(pos-67)/34);
+    const wave=Math.max(0,1-Math.abs(pos-67)/40);
+    const open=wave*wave*(3-2*wave);
     canvas.style.setProperty('--zoom',reduced?1:1-.17*open);
     if(!reduced){
       wanted=[0,1,-1,2,3,4].map(offset=>id+offset*direction).filter(i=>i>=0&&i<60);

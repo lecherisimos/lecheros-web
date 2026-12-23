@@ -63,7 +63,10 @@
     $('.phone-body p').textContent=descriptions[step];
     $('.phone-next').textContent=actions[step];
     if (!reduced.matches && step!==old) {
-      $('.phone-body').animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230});
+      const content=$('.phone-body');
+      content.getAnimations().forEach(animation=>animation.cancel());
+      content.animate([{opacity:.5,translate:'0 7px'},{opacity:1,translate:'0 0'}],
+        {duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
     }
   }
   function advance() {

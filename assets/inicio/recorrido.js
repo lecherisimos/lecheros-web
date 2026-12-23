@@ -167,3 +167,52 @@ function recorridoRochele(canvas, source) {
   }
   return {render, reset, last, get source() { return objectURL || source; }};
 }
+
+// En móvil, el primer gesto recorre la entrada de Rochele. Solo se descargan
+// las tres primeras hojas del vídeo, sin cargar el máster 4K ni el mapa completo.
+function mobileWalk(poster){
+  const surface=document.createElement('canvas');
+  surface.width=480;surface.height=540;
+  surface.className=poster.className;
+  surface.setAttribute('role','img');
+  surface.setAttribute('aria-label',poster.alt);
+  const ctx=surface.getContext('2d',{alpha:false});
+  let sheets,loading=false,position=0,painted=-1;
+  async function load(){
+    loading=true;
+    try{
+      sheets=await Promise.all([0,1,2].map(async id=>{
+        const image=new Image();
+        image.src='/assets/inicio/media/scroll/'+id+'.webp';
+        await image.decode();
+        return image;
+      }));
+    }catch{
+      // Conservar la portada estática si falta alguna parte del clip.
+      sheets=null;
+    }
+  }
+  function draw(index,alpha){
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(sheets[index>>4],index%4*480,(index>>2)%4*540,480,540,0,0,480,540);
+  }
+  return (enabled,delta)=>{
+    if(!enabled||navigator.connection?.saveData){
+      if(surface.isConnected)surface.replaceWith(poster);
+      return;
+    }
+    if(scrollY>innerHeight*1.25)return;
+    if(!loading)load();
+    if(!sheets)return;
+    const target=47*Math.max(0,Math.min(1,scrollY/(innerHeight*.82)));
+    const remaining=target-position;
+    position+=Math.sign(remaining)*Math.min(Math.abs(remaining)*(1-Math.exp(-delta/85)),delta*.085);
+    if(Math.abs(position-target)<.01)position=target;
+    if(position===painted&&surface.isConnected)return;
+    const frame=Math.floor(position);
+    draw(frame,1);
+    if(frame<position)draw(frame+1,position-frame);
+    painted=position;
+    if(!surface.isConnected)poster.replaceWith(surface);
+  };
+}

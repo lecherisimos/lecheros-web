@@ -145,6 +145,7 @@ let lenis, previousTime = 0, currentFrame = 0;
 const trailer = select('.trailer'), film = select('#film'), player = film.querySelector('video');
 const canvas = select('.scene canvas');
 const orbit = recorridoRochele(canvas, trailer.href);
+const walk=mobileWalk(select('.hero-still'));
 trailer.addEventListener('click', event => {
   event.preventDefault();
   film.showModal();
@@ -219,14 +220,16 @@ function updateScene() {
   const dashes=select('.progress-dashes');dashes.style.left=(opacity[0]>opacity[1]&&!reduced.matches?860:140)*document.documentElement.clientWidth/1440+'px';dashes.style.opacity=Math.max(...opacity);all('.progress-dashes i').forEach((dash,index)=>dash.style.transform='scaleX('+clamp((storyProgress-(index===0?.20:.55))/(index===0?.35:.45))+')');
 }
 function updateOrbit(delta){
+  if(film.open)return;
+  walk(mobile.matches&&!reduced.matches,delta);
+  if(mobile.matches||reduced.matches)return;
   const stageProgress=clamp(-stage.getBoundingClientRect().top/(stage.offsetHeight-innerHeight));
-  if (mobile.matches || reduced.matches || film.open) return;
   if (partners.getBoundingClientRect().top <= 0) {
     currentFrame=orbit.last;
     return;
   }
   const target = clamp(stageProgress/.85) * orbit.last;
-  const speed = lenis ? .45 : .26;
+  const speed = lenis ? .29 : .21;
   currentFrame += (target-currentFrame)*(1-(1-speed)**(Math.min(delta,34)/16.7));
   if (Math.abs(target-currentFrame)<.02) currentFrame=target;
   orbit.render(currentFrame,target);
