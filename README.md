@@ -16,22 +16,24 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/navbar.js) con [estilos compartidos](assets/navbar.css). Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
 
-- [Beneficios](beneficios/) sincroniza el video del 23 de diciembre con el scroll en ambas direcciones.
+- [Beneficios](beneficios/) presenta las ventajas de organizar y participar con un video de reproducción nativa.
 - [Planes](planes/) abre el carrusel 3D de botellas con Entera al centro.
 - [Rochele](rochele/) conserva el carrusel y el recorrido circular. La demo incluye [Organizar](rochele/?rol=organizar#demo) y [Participar](rochele/?rol=participar#demo) con datos de prueba.
 - Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](assets/navbar.js). Hasta entonces el selector ofrece probar la demo.
-- [Inicio](index.html) presenta la app. Tras regenerar las hojas de Beneficios, ejecuta `uv run --with opencv-python-headless python tools/prepare-flow.py` para actualizar la interpolación.
+- [Inicio](index.html) presenta la app.
 - [Manual original completo](attachments/branding-lecheros.html): conserva exactamente los bytes recibidos y sus ocho imágenes.
 - [Manual ampliado](artifacts/brand-kit/branding-lecheros.html): recursos de marca y pack enlazado; no es idéntico al manual original.
 
 ## Video de Beneficios
 
-El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El navegador carga hojas WebP de cuatro cuadros a 1280 × 720, mezcla cuadros contiguos y mantiene hasta siete hojas decodificadas. El recorrido es silencioso. En móvil se reencuadra el mismo material horizontal. Con movimiento reducido se usan tres fotogramas fijos.
+El [máster 4K](artifacts/masters/beneficios-4k.mp4) contiene 240 fotogramas a 24 fps. El proceso de exportación corrige la etiqueta, reencuadra y genera los fotogramas intermedios mediante flujo óptico. Produce un MP4 H.264 de 1200 × 1000 a 48 fps y su portada. Las coordenadas de la etiqueta corresponden a este máster.
 
-Para regenerar las hojas con un máster de las mismas características, ejecuta desde la raíz del proyecto
+La página usa reproducción nativa silenciosa mientras el video está visible. Al activar el ahorro de datos o la preferencia de movimiento reducido, el video espera a que pulses reproducir. El desplazamiento es libre y la barra del reproductor permite volver a cualquier momento.
+
+Para regenerar el video y la portada desde la raíz del proyecto
 
 ```sh
-uv run --with opencv-python-headless tools/prepare-benefits.py artifacts/masters/beneficios-4k.mp4
+uv run --with opencv-python-headless --with imageio-ffmpeg tools/prepare-benefits.py artifacts/masters/beneficios-4k.mp4
 ```
 
 ## Recorrido de Rochele

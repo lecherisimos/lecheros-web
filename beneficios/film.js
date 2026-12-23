@@ -1,112 +1,104 @@
-// 240 cuadros del máster a 24 fps. Cada hoja tiene cuatro cuadros en 2 × 2.
-function createMilkFilm(canvas, onReady) {
-  let gpu = null, motion = null;
-  function init(){
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      gpu = createOrbitRenderer(canvas,true);
-    }
-    if(gpu){
-      const img = new Image();
-      img.src = '/beneficios/media/motion.png';
-      img.decode().then(()=>{ motion=img; onReady(); }).catch(()=>{});
-    }
+const buttons = document.querySelectorAll('[data-role]');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function selectRole(role) {
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed',button.dataset.role===role);
   }
-  init();
-  const ctx = gpu ? null : canvas.getContext('2d');
-  canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
-  canvas.addEventListener('webglcontextrestored',()=>{
-    gpu = createOrbitRenderer(canvas,true);
-    onReady();
-  });
-  const sheets = new Map(), loading = new Set(), failed = new Set();
-  const stills = [0,120,239].map(index=>{
-    const img = new Image();
-    img.onload = onReady;
-    img.src = '/beneficios/media/still-'+index+'.webp';
-    return img;
-  });
-  let wanted = [];
-  // Anticipar la descarga sin decodificar más hojas ni ocupar memoria de GPU.
-  const requested = new Set();
-  function prefetch(id, direction){
-    if(navigator.connection?.saveData) return;
-    for(let i=5;i<=10;i++){
-      const next=id+i*direction;
-      if(next<0||next>=60||requested.has(next)) continue;
-      requested.add(next);
-      fetch('/beneficios/media/'+next+'.webp',{priority:'low',cache:'force-cache'})
-        .then(response=>response.blob()).catch(()=>requested.delete(next));
-    }
+  for (const block of document.querySelectorAll('[data-copy]')) {
+    block.hidden=block.dataset.copy!==role;
   }
-  function pump(){
-    for(const id of wanted){
-      if(loading.size>=3) break;
-      if(sheets.has(id)||loading.has(id)||failed.has(id)) continue;
-      loading.add(id);
-      const img=new Image();
-      img.src='/beneficios/media/'+id+'.webp';
-      img.decode().then(()=>{
-        if(!wanted.includes(id)) return;
-        sheets.set(id,img);
-        // Limitar la memoria decodificada, incluso al invertir el recorrido.
-        while(sheets.size>7){
-          const stale=[...sheets.keys()].find(key=>!wanted.includes(key));
-          gpu?.release(sheets.get(stale));
-          sheets.delete(stale);
-        }
-        if(wanted.slice(0,3).includes(id)) onReady();
-      }).catch(()=>{failed.add(id);onReady();}).finally(()=>{
-        loading.delete(id);
-        pump();
-      });
-    }
-  }
-  function draw(index,opacity){
-    const id = Math.floor(index/4), sheet = sheets.get(id);
-    if(!sheet) return false;
-    sheets.delete(id);
-    sheets.set(id,sheet);
-    ctx.globalAlpha=opacity;
-    ctx.drawImage(sheet,index%2*1280,Math.floor(index%4/2)*720,1280,720,0,0,canvas.width,canvas.height);
-    ctx.globalAlpha=1;
-    return true;
-  }
-  let drawn=-1;
-  function paint(progress,direction,reduced){
-    const pos=Math.min(239,progress*119.5), n=Math.floor(pos), id=Math.floor(n/4);
-    // Abrir el plano durante la rotura y acercarse al vaso después.
-    const wave=Math.max(0,1-Math.abs(pos-67)/40);
-    const open=wave*wave*(3-2*wave);
-    canvas.style.setProperty('--zoom',reduced?1:1-.17*open);
-    if(!reduced){
-      wanted=[0,1,-1,2,3,4].map(offset=>id+offset*direction).filter(i=>i>=0&&i<60);
-      pump();
-      if(sheets.has(id)) prefetch(id,direction);
-      const first=sheets.get(id), second=sheets.get(Math.floor((n+1)/4));
-      if(gpu && first){
-        gpu.draw(first,second||first,motion,n,second?pos-n:0);
-        drawn=second?pos:n;
-        return;
-      }
-      if(!gpu && draw(n,1)){
-        if(pos>n) draw(n+1,pos-n);
-        drawn=n;
-        return;
-      }
-      if(drawn>=0 && !failed.has(id)) return;
-    } else wanted=[];
-    const img=stills[Math.round(progress)];
-    if(img.naturalWidth){
-      if(gpu) gpu.draw(img,img,null,-1,0);
-      else ctx.drawImage(img,0,0,canvas.width,canvas.height);
-      drawn=-1;
-    }
-  }
-  function resize(){
-    if(canvas.width===1280 && canvas.height===720) return;
-    canvas.width=1280;
-    canvas.height=720;
-    drawn=-1;
-  }
-  return {paint,resize,status:()=>({interpolation:drawn<0?"still":motion?"flow":"blend",frame:drawn,cached:sheets.size,failed:failed.size})};
 }
+for (const button of buttons) {
+  button.addEventListener('click',()=>selectRole(button.dataset.role));
+}
+if(new URLSearchParams(location.search).get('rol')==='participar') selectRole('participar');
+
+// El navegador decodifica y presenta los cuadros. El scroll solo informa
+// si el video está a la vista, nunca hace búsquedas cuadro a cuadro.
+const film=document.querySelector('video');
+const controls=document.querySelector('.controls');
+const toggle=controls.querySelector('button');
+const range=controls.querySelector('input');
+const clock=controls.querySelector('output');
+let visible=false;
+let auto=!motion.matches && !navigator.connection?.saveData;
+film.controls=false;
+controls.hidden=false;
+film.muted=true;
+
+function showState(){
+  const state=film.ended?'replay':film.paused?'play':'pause';
+  const label={play:'Reproducir',pause:'Pausar',replay:'Volver a ver'};
+  toggle.setAttribute('aria-label',label[state]+' animación');
+  toggle.querySelector('use').setAttribute('href','#'+state);
+}
+function play(){
+  if(film.ended)film.currentTime=0;
+  film.play().catch(()=>{showState()});
+}
+function sync(){
+  if(!visible || document.hidden || document.querySelector('dialog[open]')) film.pause();
+  else if(auto && !film.ended) play();
+}
+new IntersectionObserver(([entry])=>{
+  visible=entry.intersectionRatio>=.25;
+  sync();
+},{threshold:[0,.25]}).observe(film);
+document.addEventListener('visibilitychange',sync);
+new MutationObserver(sync).observe(document.querySelector('#availability-dialog'),{attributes:true,attributeFilter:['open']});
+motion.addEventListener('change',()=>{
+  if(motion.matches){auto=false;film.pause();}
+});
+toggle.onclick=()=>{
+  auto=film.paused;
+  if(auto) play();
+  else film.pause();
+};
+for(const event of ['play','pause','ended'])film.addEventListener(event,showState);
+film.onended=()=>{auto=false;};
+let pendingTime=null;
+film.ontimeupdate=()=>{
+  if(pendingTime!==null)return;
+  range.value=film.currentTime;
+  range.style.setProperty('--played',film.currentTime*10+'%');
+  clock.textContent='0:'+String(Math.floor(film.currentTime)).padStart(2,'0')+' / 0:10';
+};
+// Algunos servidores de desarrollo no aceptan peticiones por rango.
+// En ese caso solo al buscar se crea una copia local del MP4.
+let preparing=false;
+async function seek(){
+  if(pendingTime===null||preparing)return;
+  if(!film.readyState){
+    film.preload='auto';
+    return;
+  }
+  if(!film.seekable.length||film.seekable.end(0)===0){
+    if(film.src.startsWith('blob:'))return;
+    preparing=true;
+    try{
+      const response=await fetch(film.src);
+      if(!response.ok)throw Error(response.status);
+      film.src=URL.createObjectURL(await response.blob());
+      if(auto)sync();
+    }catch{
+      pendingTime=null;
+      range.disabled=true;
+    }finally{
+      preparing=false;
+    }
+    return;
+  }
+  film.currentTime=pendingTime;
+  pendingTime=null;
+}
+film.addEventListener('canplay',seek);
+range.oninput=()=>{
+  pendingTime=Number(range.value);
+  range.style.setProperty('--played',pendingTime*10+'%');
+  seek();
+};
+film.onerror=()=>{
+  controls.hidden=true;
+  film.removeAttribute('controls');
+};

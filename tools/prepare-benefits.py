@@ -1,6 +1,8 @@
-"""Build four-frame sheets and reduced-motion stills from the supplied master."""
+"""Reframe the 24 fps master and bake intermediate frames into a web MP4."""
 from pathlib import Path
 import sys
+import subprocess
+import imageio_ffmpeg
 
 import cv2
 import numpy as np
@@ -36,17 +38,40 @@ output = Path(__file__).resolve().parents[1] / 'beneficios/media'
 output.mkdir(exist_ok=True)
 source = cv2.VideoCapture(sys.argv[1])
 assert source.get(cv2.CAP_PROP_FRAME_COUNT) == 240 and source.get(cv2.CAP_PROP_FPS) == 24
-for sheet in range(60):
-    frames = []
-    for slot in range(4):
-        ok, frame = source.read()
-        assert ok
-        index = sheet * 4 + slot
-        singular(frame,index)
-        if index in (0,120,239):
-            still = cv2.resize(frame,(1920,1080),interpolation=cv2.INTER_AREA)
-            assert cv2.imwrite(str(output / f'still-{index}.webp'), still, [cv2.IMWRITE_WEBP_QUALITY,94])
-        frames.append(cv2.resize(frame,(1280,720),interpolation=cv2.INTER_AREA))
-    pixels = np.vstack((np.hstack(frames[:2]), np.hstack(frames[2:])))
-    assert cv2.imwrite(str(output / f'{sheet}.webp'),pixels,[cv2.IMWRITE_WEBP_QUALITY,87])
+# Keep the carton, splash and glass inside a single 6:5 frame.
+width, height = 1200, 1000
+def read(index):
+    ok,frame=source.read()
+    assert ok and frame.shape[:2]==(2160,3840)
+    singular(frame,index)
+    return cv2.resize(frame[:,768:3360],(width,height),interpolation=cv2.INTER_AREA)
+
+flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+grid = np.indices((height,width),np.float32)[::-1].transpose(1,2,0)
+def gray(image):
+    return cv2.cvtColor(cv2.resize(image,(width//2,height//2),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
+
+def halfway(image,a,b):
+    # Flow is measured at half resolution, matching the half-frame displacement.
+    delta=cv2.resize(flow.calc(a,b,None),(width,height))
+    return cv2.remap(image,grid-delta,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+
+command=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo',
+         '-pix_fmt','bgr24','-s',f'{width}x{height}','-framerate','48','-i','-',
+         '-an','-c:v','libx264','-preset','slow','-crf','23','-pix_fmt','yuv420p',
+         '-g','24','-movflags','+faststart',str(output/'vaso.mp4')]
+with subprocess.Popen(command,stdin=subprocess.PIPE) as encoder:
+    prev=read(0)
+    assert cv2.imwrite(str(output/'portada.webp'),prev,[cv2.IMWRITE_WEBP_QUALITY,91])
+    a=gray(prev)
+    for index in range(1,240):
+        frame=read(index)
+        b=gray(frame)
+        mid=cv2.addWeighted(halfway(prev,a,b),.5,halfway(frame,b,a),.5,0)
+        encoder.stdin.write(prev.tobytes())
+        encoder.stdin.write(mid.tobytes())
+        prev,a=frame,b
+    encoder.stdin.write(prev.tobytes()*2)
 source.release()
+if encoder.returncode:
+    raise SystemExit(encoder.returncode)
