@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es-PE">
 <head>
+<script>
+const previousSections = {'#planes':'sunfizz', '#beneficios':'benefits-film', '#rochele':'moo-moo'};
+if (previousSections[location.hash]) location.replace('../'+previousSections[location.hash]+'/');
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecheros — Sin roche. Pura suerte.</title>
 <meta name="description" content="Conoce Lecheros: sorteos por suscripción, créditos para participar y entrega antes del pago al vendedor.">
@@ -76,102 +80,63 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 }
 </style>
 <link rel="stylesheet" href="secciones.css">
+<link rel="stylesheet" href="app.css">
 </head>
 <body class="no-js">
 <a class="skip" href="#top">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 <header class="topbar" aria-label="Navegación principal">
-<a class="pill trailer" href="media/rochele-4k.mp4" aria-haspopup="dialog">VER TRÁILER 4K <span class="round" aria-hidden="true">▶</span></a>
-<nav class="main-nav" aria-label="Secciones"><a href="#top">Inicio</a><a href="#beneficios">Beneficios</a><a href="#planes">Planes</a><a href="#rochele">Rochele</a></nav>
-<a class="mini" href="#top" tabindex="-1">Lecheros<span style="font-size:.45em;vertical-align:super">®</span></a>
-<button class="menu-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+<a class="brandmark" href="#top">Lecheros</a>
+<nav class="main-nav" aria-label="Secciones"><a href="#top" aria-current="page">Inicio</a><a href="../benefits-film/">Beneficios</a><a href="../sunfizz/">Planes</a><a href="../moo-moo/">Rochele</a></nav>
+<button class="get-app" data-dialog="availability-dialog">Descargar app <span>↓</span></button>
 </header>
-<nav class="menu-overlay" id="navigation" aria-label="Capítulos y experiencias" hidden>
-<div class="chapter-links"><a href="#top"><span>01</span>Inicio</a><a href="#beneficios"><span>02</span>Beneficios</a><a href="#planes"><span>03</span>Planes</a><a href="#rochele"><span>04</span>Rochele</a></div>
-<div class="page-nav"><a href="#walk">Cómo funciona</a><a href="#partners">Nuestro universo</a></div>
-</nav>
 <main>
 <div class="stage" id="top">
 <div class="scene" aria-hidden="true"><div class="orbit"><canvas width="960" height="1080"></canvas><canvas class="detail" width="1920" height="2160"></canvas></div><img class="scene-art" src="media/frente.webp" alt=""></div>
 <section class="hero" aria-labelledby="hero-title"><div class="frame">
-<h1 class="wordmark" id="hero-title" aria-label="Lecheros"><span class="word word-first" data-fit="1334">LECHEROS</span></h1><p class="hero-slogan">Sin roche.<br><span>Pura suerte.</span></p>
-<p class="copy"><span class="mask"><span><b>SORTEOS PARA</b></span></span><span class="mask"><span>MÁS PERSONAS.</span></span><span class="mask"><span>ESA ES LA IDEA.</span></span></p>
-<p class="copy second"><span class="mask"><span>TU SUSCRIPCIÓN.</span></span><span class="mask"><span><b>TUS CRÉDITOS.</b></span></span><span class="mask"><span>TÚ ELIGES.</span></span></p>
-<img class="hero-still" data-src="media/frente.webp" alt="Rochele, con lentes mantequilla, chaqueta índigo y zapatillas magenta.">
-<span class="tag">ROCHELE. <svg viewBox="0 0 46 8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 4h44m-4-3 4 3-4 3"/></svg></span>
+<div class="intro-copy">
+<p class="kicker">App de sorteos · Perú</p>
+<h1 id="hero-title">Sin roche.<br><span>Pura suerte.</span></h1>
+<p>Descubre premios en tu celular y participa con tus lechazos. Tú eliges en qué sorteo usarlos.</p>
+<div class="intro-actions"><button class="get-app" data-dialog="availability-dialog">Descargar app ↓</button>
+<a class="trailer" href="media/rochele-4k.mp4" aria-haspopup="dialog"><span>▶</span> Ver tráiler</a></div>
+<a class="try" href="../moo-moo/#demo">Probar la demo →</a>
+</div>
+<img class="hero-still" data-src="media/frente.webp" alt="Rochele, con chaqueta índigo y zapatillas magenta">
 </div></section>
 <section class="story" id="walk" aria-label="Cómo funciona Lecheros"><div class="stick">
-<article class="panel"><span class="panel-label">01 /</span><h2><span class="mask"><span>ELIGE CON</span></span><span class="mask"><span>TUS CRÉDITOS.</span></span></h2><p>Con tu suscripción activa, usa tus créditos para elegir tus números. <em>Tú eliges en qué sorteos participar.</em> Participar no garantiza ganar.</p><img class="panel-art" src="media/perfil.webp" alt="Rochele camina de perfil."></article>
-<article class="panel"><span class="panel-label">02 /</span><h2><span class="mask"><span>LA ENTREGA</span></span><span class="mask"><span>VA PRIMERO.</span></span></h2><p>El vendedor cobra tras la confirmación de entrega. En algunos casos, la confirmación es automática. ¿Se cancela el sorteo o no llega a la meta? <em>Tus créditos vuelven.</em></p><img class="panel-art" src="media/saludo.webp" alt="Rochele guiña el ojo y hace la señal de paz."></article>
+<article class="panel"><span class="panel-label">01 /</span><h2><span class="mask"><span>ELIGE TU</span></span><span class="mask"><span>PREMIO.</span></span></h2><p>Desliza para ver premios en la app. <em>Usa tus lechazos para elegir tus números.</em> Participar no garantiza ganar.</p><img class="panel-art" src="media/perfil.webp" alt="Rochele camina de perfil."></article>
+<article class="panel"><span class="panel-label">02 /</span><h2><span class="mask"><span>LA ENTREGA</span></span><span class="mask"><span>VA PRIMERO.</span></span></h2><p>El vendedor cobra tras la confirmación de entrega. En algunos casos, la confirmación es automática. ¿Se cancela el sorteo o no llega a la meta? <em>Tus lechazos vuelven.</em></p><img class="panel-art" src="media/saludo.webp" alt="Rochele guiña el ojo y hace la señal de paz."></article>
 <div class="progress-dashes" aria-hidden="true"><span><i></i></span><span><i></i></span></div>
 
 </div></section>
 </div>
-<section class="benefits" id="beneficios" aria-labelledby="benefits-title">
-  <div class="benefit-copy">
-    <h2 class="kicker" id="benefits-title">02 / Beneficios</h2>
-    <div class="choices" role="group" aria-label="Explora los beneficios">
-      <button aria-pressed="true">Conserva</button>
-      <button aria-pressed="false">Recupera</button>
-      <button aria-pressed="false">Recibe</button>
-    </div>
-    <div aria-live="polite">
-      <article><h3>Tu suerte,<br>sin apuro.</h3><p>Tus lechazos no vencen. Tú decides cuándo usarlos con tu suscripción activa.</p></article>
-      <article hidden><h3>Si no llega,<br>vuelven.</h3><p>Si el sorteo cierra sin alcanzar la meta, recuperas todos los lechazos que usaste para participar.</p></article>
-      <article hidden><h3>Recibe y<br>confirma.</h3><p>Tienes tres días para confirmar la entrega o reclamar. El vendedor cobra cuando se confirma la entrega.</p></article>
-    </div>
-    <a class="jump" href="#planes">Compara los planes ↓</a>
-  </div>
-  <div class="benefit-images" aria-hidden="true">
-    <img loading="lazy" src="../../rochele-film-keyframes/v2/landscape-01.png" alt="">
-    <img loading="lazy" src="../../rochele-film-keyframes/v2/landscape-02.png" alt="" hidden>
-    <img loading="lazy" src="../../rochele-film-keyframes/v2/landscape-03.png" alt="" hidden>
-  </div>
-</section>
-<section class="plans" id="planes" aria-labelledby="plans-title">
-  <span class="kicker">03 / Planes</span>
-  <h2 id="plans-title">Encuentra tu medida.</h2>
-  <p>Tu membresía incluye lechazos cada mes. Un lechazo equivale a S/ 1.</p>
-  <div class="lineup">
-    <article><img loading="lazy" src="../../brand-kit/svg/vaso/vaso-2-poquito.svg" alt=""><h3>Descremada</h3><p><strong>5</strong> lechazos al mes</p><b>S/ 9.90</b></article>
-    <article><span>Recomendado</span><img loading="lazy" src="../../brand-kit/svg/vaso/vaso-3-medio-lleno.svg" alt=""><h3>Entera</h3><p><strong>16</strong> lechazos al mes</p><b>S/ 19.90</b></article>
-    <article><img loading="lazy" src="../../brand-kit/svg/vaso/vaso-5-rebalsando.svg" alt=""><h3>Deslactosada</h3><p><strong>37</strong> lechazos al mes</p><b>S/ 39.90</b></article>
-  </div>
-  <p class="plan-note">Precios mensuales referenciales. <button data-dialog="availability-dialog">Consultar disponibilidad ↗</button></p>
-</section>
-<section class="rochele" id="rochele" aria-labelledby="rochele-title">
-  <div class="rochele-copy">
-    <span class="kicker">04 / Rochele</span>
-    <h2 id="rochele-title">Mucho gusto,<br>soy Rochele.</h2>
-    <p>Te cuento cómo participar, te acompaño en el sorteo y, si sale tu número, ¡lo celebramos juntos!</p>
-    <div class="poses" role="group" aria-label="Elige una pose de Rochele">
-      <button aria-pressed="true" data-pose="selfie">Selfie</button>
-      <button aria-pressed="false" data-pose="hablando">En cámara</button>
-      <button aria-pressed="false" data-pose="unboxing">Premio</button>
-      <button aria-pressed="false" data-pose="ganaste">¡Ganaste!</button>
-    </div>
-  </div>
-  <img loading="lazy" src="../../brand-kit/img/rochele-3d/selfie.webp" alt="Rochele se toma una selfie">
-</section>
 <section class="partners" id="partners" aria-labelledby="universe-title"><h2 id="universe-title">NUESTRO<br>UNIVERSO.</h2><p class="gallery-note">Rochele y los personajes del universo Lecheros.</p>
 <div class="track" tabindex="0" role="region" aria-label="Galería de personajes; usa las flechas para explorar"><div class="card" tabindex="0"><img src="../../brand-kit/img/mascot-malote-3.jpg" alt="Rochele, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rochele</span><small>ORIGINAL</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-rebel.jpg" alt="Rebelde, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rebelde</span><small>ACTITUD</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-skater.jpg" alt="Skater, ilustración de Lecheros" draggable="false"><span class="caption"><span>Skater</span><small>CALLE</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-diva.jpg" alt="Diva, ilustración de Lecheros" draggable="false"><span class="caption"><span>Diva</span><small>ESTILO</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-mindblown.jpg" alt="Sorpresa, ilustración de Lecheros" draggable="false"><span class="caption"><span>Sorpresa</span><small>EXPRESIÓN</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/rochele-3d/frente.webp" alt="Rochele, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rochele</span><small>RCH-02</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/mascot-malote-3.jpg" alt="Rochele, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rochele</span><small>ORIGINAL</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-rebel.jpg" alt="Rebelde, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rebelde</span><small>ACTITUD</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-skater.jpg" alt="Skater, ilustración de Lecheros" draggable="false"><span class="caption"><span>Skater</span><small>CALLE</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-diva.jpg" alt="Diva, ilustración de Lecheros" draggable="false"><span class="caption"><span>Diva</span><small>ESTILO</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/avatar-mindblown.jpg" alt="Sorpresa, ilustración de Lecheros" draggable="false"><span class="caption"><span>Sorpresa</span><small>EXPRESIÓN</small></span></div><div class="card" tabindex="0"><img src="../../brand-kit/img/rochele-3d/frente.webp" alt="Rochele, ilustración de Lecheros" draggable="false"><span class="caption"><span>Rochele</span><small>RCH-02</small></span></div></div>
 <div class="gallery-progress" aria-hidden="true"><span></span></div><div class="gallery-controls"><button data-gallery="previous" aria-label="Personaje anterior">←</button><button data-gallery="pause" aria-pressed="false">Pausar movimiento</button><button data-gallery="next" aria-label="Personaje siguiente">→</button></div>
-<footer><div class="footer-grid" id="about"><div class="quote">MÁS PERSONAS.<br>MÁS POSIBILIDADES.<p>Somos Lecheros. Queremos democratizar el acceso a sorteos por suscripción: una experiencia cercana, con créditos para participar y reglas claras.</p></div><div class="connect">SIN ROCHE. <br>CON <br>LECHEROS.</div><div class="footer-links"><a href="#walk">Cómo funciona ↗</a><a href="#planes">Conoce los planes ↗</a><a href="#beneficios">Nuestros beneficios ↗</a></div><div class="footer-links"><a href="../../brand-kit/branding-lecheros.html">Manual de marca ↗</a><a href="#rochele">Conoce a Rochele ↗</a><button data-dialog="availability-dialog">Disponibilidad ↗</button></div></div>
-<nav class="page-nav footer-nav" aria-label="Secciones del sitio"><a href="#top">Inicio</a><a href="#beneficios">Beneficios</a><a href="#planes">Planes</a><a href="#rochele">Rochele</a></nav>
+<footer><div class="footer-grid" id="about"><div class="quote">MÁS PERSONAS.<br>MÁS POSIBILIDADES.<p>Somos Lecheros. Queremos democratizar el acceso a sorteos por suscripción: una experiencia cercana, con lechazos para participar y reglas claras.</p></div><div class="connect">SIN ROCHE. <br>CON <br>LECHEROS.</div><div class="footer-links"><a href="#walk">Cómo funciona ↗</a><a href="../sunfizz/">Conoce los planes ↗</a><a href="../benefits-film/">Nuestros beneficios ↗</a></div><div class="footer-links"><a href="../../brand-kit/branding-lecheros.html">Manual de marca ↗</a><a href="../moo-moo/">Conoce a Rochele ↗</a><button data-dialog="availability-dialog">Disponibilidad ↗</button></div></div>
+<nav class="page-nav footer-nav" aria-label="Secciones del sitio"><a href="#top">Inicio</a><a href="../benefits-film/">Beneficios</a><a href="../sunfizz/">Planes</a><a href="../moo-moo/">Rochele</a></nav>
 <div class="legal"><span>© 2026 · Lecheros</span><a href="../../brand-kit/branding-lecheros.html">Identidad Lecheros ↗</a><span class="spacer"></span><button data-dialog="legal-dialog">Términos y privacidad</button><span class="dots" aria-hidden="true"><i style="--dot:0"></i><i style="--dot:1"></i><i style="--dot:2"></i><i style="--dot:3"></i><i style="--dot:4"></i></span></div></footer>
 </section>
 </main>
-<div class="bottom" aria-label="Controles del recorrido"><a class="pill roadmap" href="#walk">CÓMO FUNCIONA <span class="round" aria-hidden="true">↝</span></a><button class="random" aria-label="Explorar un personaje al azar"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 6h16l-2 19H8z"/><path fill="#fed766" d="M5 10h18v5H5zM17 1h3v7h-3z"/><path stroke="white" fill="none" d="M11 19q3 3 6 0"/></svg></button><div class="switch"><span class="hint">PULSA</span><button class="key">LECHEBAR</button><span class="hint">PARA SEGUIR</span></div><a class="index-link" href="#beneficios">BENEFICIOS ↓</a><span class="dots" aria-hidden="true"><i style="--dot:0"></i><i style="--dot:1"></i><i style="--dot:2"></i><i style="--dot:3"></i><i style="--dot:4"></i></span></div>
+<div class="bottom"><button class="back" aria-label="Volver al paso anterior">↑</button><button class="key">Cómo funciona ↓</button></div>
 <dialog id="film" aria-label="Tráiler de Rochele en 4K">
   <video controls playsinline preload="none" aria-label="Rochele camina, gira y te saluda"></video>
   <button autofocus aria-label="Cerrar tráiler">×</button>
 </dialog>
-<dialog id="availability-dialog"><h2>Estamos preparando Lecheros.</h2><p>Esta página presenta el concepto. Todavía no hay un enlace público de registro o descarga confirmado.</p><button autofocus>Cerrar</button></dialog>
-<dialog id="legal-dialog"><h2>Información legal</h2><p>Los términos y la política de privacidad definitivos están pendientes de publicación. Esta demostración no permite registrarse, comprar créditos ni participar en sorteos.</p><button autofocus>Cerrar</button></dialog>
+<dialog id="availability-dialog" aria-labelledby="app-heading">
+<button autofocus aria-label="Cerrar" class="close">×</button>
+<h2 id="app-heading">Descarga Lecheros</h2>
+<p>Elige tu dispositivo.</p>
+<div class="stores"><button aria-pressed="true" data-store="ios">iPhone</button><button aria-pressed="false" data-store="android">Android</button></div>
+<p class="store-status" aria-live="polite"></p>
+<a class="jump store-go" href="../moo-moo/#demo">Probar la demo →</a></dialog>
+<dialog id="legal-dialog"><h2>Información legal</h2><p>Los términos y la política de privacidad definitivos están pendientes de publicación. Esta demostración no permite registrarse, comprar lechazos ni participar en sorteos.</p><button autofocus>Cerrar</button></dialog>
 <noscript><style>.gallery-controls,.menu-button,.random,.key{display:none}.caption{transform:none}.hero-still{display:block}.hero-still{content:url('media/frente.webp')}@media(min-width:821px){.hero-still{display:none}.no-js .story{height:auto;padding:70px 8%;background:#f9f9f9}.no-js .stick{height:auto;overflow:visible;position:static}.no-js .panel,.no-js .panel:first-child{position:relative;left:auto;top:auto;width:auto;margin-bottom:60px}.no-js .panel-art{display:block;width:400px;height:400px;object-fit:contain;position:absolute;right:0;top:-30px}.no-js .panel p{max-width:45%}}</style></noscript>
 <script src="../moo-moo/vendor/lenis.min.js"></script>
 <script src="interpolacion.js"></script>
 <script src="recorrido.js"></script>
+<script src="app.js" defer></script>
 <script>
 (() => {
 'use strict';
@@ -183,7 +148,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 820px)');
 const body = document.body, stage = select('.stage'), story = select('.story'), partners = select('.partners');
 body.classList.remove('no-js');
-if (!reduced.matches) body.classList.add('pre');
+
 let lenis, previousTime = 0, currentFrame = 0;
 const trailer = select('.trailer'), film = select('#film'), player = film.querySelector('video');
 const canvas = select('.scene canvas');
@@ -197,67 +162,40 @@ trailer.addEventListener('click', event => {
   player.play().catch(() => player.focus());
 });
 film.addEventListener('close', () => { player.pause(); lenis?.start(); });
-all('.word').forEach(word => { const text = word.textContent; word.textContent = ''; [...text].forEach(letter => { const span = document.createElement('span'); span.className = 'letter'; span.textContent = letter === ' ' ? '\u00a0' : letter; word.append(span); }); });
 function sizePage() {
   document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
   document.documentElement.style.setProperty('--u', document.documentElement.clientWidth / (mobile.matches ? 390 : 1440) + 'px');
-  all('.word').forEach(word => { word.style.letterSpacing = '0px'; word.style.transform='none'; if (!mobile.matches) { const target=Number(word.dataset.fit)*document.documentElement.clientWidth/1440;const natural=word.getBoundingClientRect().width;word.style.transformOrigin='left center';if(natural>target)word.style.transform='scaleX('+(target/natural)+')';else word.style.letterSpacing=((target-natural)/(word.children.length-1))+'px'; } });
   if (mobile.matches || reduced.matches) orbit.reset();
   all('[data-src]').forEach(image => { if (mobile.matches || reduced.matches) image.src = image.dataset.src; else image.removeAttribute('src'); });
 }
 addEventListener('resize', sizePage); sizePage();
-function goTo(top) { if (lenis && !reduced.matches) lenis.scrollTo(top, {duration:Math.min(2.4, .72+Math.abs(scrollY-top)/innerHeight*.64), easing:t=>t*t*(3-2*t)}); else scrollTo({top, behavior:reduced.matches ? 'instant' : 'smooth'}); }
-const sections = all('.main-nav a').map(a=>select(a.hash));
-const sectionsNav = all('.main-nav a, .chapter-links a, .footer-nav a');
-let activeSection;
+function goTo(top) { if (lenis && !reduced.matches) lenis.scrollTo(top, {duration:Math.min(1.35, .48+Math.abs(scrollY-top)/innerHeight*.36), easing:t=>t*t*(3-2*t)}); else scrollTo({top, behavior:reduced.matches ? 'instant' : 'smooth'}); }
 function stops() {
-  const rest = [...sections.slice(1), partners].map(el=>el.offsetTop);
-  if (mobile.matches) return [0, ...all('.panel').map(el=>el.getBoundingClientRect().top+scrollY-82), ...rest];
-  return [0, story.offsetTop + innerHeight * .61, story.offsetTop + innerHeight * 1.52, ...rest];
+  const panels = mobile.matches
+    ? all('.panel').map(el=>el.getBoundingClientRect().top+scrollY-108)
+    : [story.offsetTop + innerHeight * .61, story.offsetTop + innerHeight * 1.52];
+  return [0,...panels,partners.offsetTop];
 }
-function advance() { const points = stops(); goTo(points.find(point => point > scrollY + innerHeight * .15) ?? 0); select('.key').classList.add('hit'); setTimeout(() => select('.key').classList.remove('hit'),140); }
-select('.key').addEventListener('click', advance);
-all('a[href^="#"]').forEach(link => link.addEventListener('click', event => { const target = select(link.getAttribute('href')); if (!target) return; event.preventDefault(); closeMenu(); history.replaceState(null,'',link.getAttribute('href')); goTo(target===story ? stops()[1] : target.getBoundingClientRect().top + scrollY); }));
-const menu = select('#navigation'), menuButton = select('.menu-button');
-let inertBefore = [];
-function closeMenu() { if (menu.hidden) return; menu.hidden = true; menuButton.setAttribute('aria-expanded','false'); menuButton.setAttribute('aria-label','Abrir menú'); inertBefore.forEach(([element,value]) => element.inert = value); inertBefore=[]; body.style.overflow = ''; lenis?.start(); menuButton.focus(); }
-function openMenu() {
-  menu.hidden=false; menuButton.setAttribute('aria-expanded','true'); menuButton.setAttribute('aria-label','Cerrar menú'); body.style.overflow='hidden'; lenis?.stop();
-  const excluded = [...body.children].filter(element => element !== menu && !element.contains(menuButton));
-  excluded.push(...[...menuButton.parentElement.children].filter(element => element !== menuButton));
-  inertBefore = excluded.map(element => [element,element.inert]); excluded.forEach(element => element.inert=true);
-  menu.querySelector('a').focus();
-  if (!reduced.matches) all('.chapter-links a').forEach((link,index) => link.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:600,delay:index*60,fill:'backwards'}));
-}
-menuButton.addEventListener('click',() => menu.hidden ? openMenu() : closeMenu());
-document.addEventListener('keydown',event => {
-  if (!menu.hidden) {
-    if (event.key==='Escape') { event.preventDefault(); closeMenu(); }
-    if (event.key==='Tab') { const focusable=[...menu.querySelectorAll('a'),menuButton]; const current=focusable.indexOf(document.activeElement); event.preventDefault(); focusable[(current+(event.shiftKey ? -1 : 1)+focusable.length)%focusable.length].focus(); }
+function advance() {
+  if (!mobile.matches && scrollY>=story.offsetTop+innerHeight*1.37 && scrollY<partners.offsetTop-innerHeight*.55) {
+    location.href='../benefits-film/';
     return;
   }
+  const points = stops(); goTo(points.find(point => point > scrollY + innerHeight * .15) ?? 0); select('.key').classList.add('hit'); setTimeout(() => select('.key').classList.remove('hit'),140); }
+const back = select('.back');
+back.onclick = () => goTo(stops().reverse().find(y=>y<scrollY-innerHeight*.15) ?? 0);
+select('.key').addEventListener('click', advance);
+all('a[href^="#"]:not(.store-go)').forEach(link => link.addEventListener('click', event => { const target = select(link.getAttribute('href')); if (!target) return; event.preventDefault();  history.replaceState(null,'',link.getAttribute('href')); goTo(target===story ? stops()[1] : target.getBoundingClientRect().top + scrollY); }));
+document.addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if (event.code==='Space' && !event.target.closest('input,textarea,select,button,a,[contenteditable=true],dialog,[role=region]')) { event.preventDefault(); advance(); }
 });
-document.addEventListener('focusin',event => { if (!menu.hidden && !menu.contains(event.target) && event.target!==menuButton) menu.querySelector('a').focus(); });
-all('[data-dialog]').forEach(button => button.addEventListener('click',()=>select('#'+button.dataset.dialog).showModal()));
+all('[data-dialog]').forEach(button => button.addEventListener('click',()=>{
+  lenis?.stop();
+  select('#'+button.dataset.dialog).showModal();
+}));
+all('dialog').forEach(dialog=>dialog.addEventListener('close',()=>lenis?.start()));
 all('dialog').forEach(dialog => { dialog.querySelector('button').addEventListener('click',()=>dialog.close()); dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();}}); });
-function switcher(selector, show) {
-  const buttons = all(selector+' button');
-  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
-    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    show(index,button);
-  }));
-}
-switcher('.choices',index=>{
-  for (const selector of ['.benefits article','.benefit-images img'])
-    all(selector).forEach((item,i)=>item.hidden=i!==index);
-});
-switcher('.poses',(index,button)=>{
-  const portrait=select('.rochele img');
-  portrait.src='../../brand-kit/img/rochele-3d/'+button.dataset.pose+'.webp';
-  portrait.alt=['Rochele se toma una selfie','Rochele explica el sorteo','Rochele abre un premio','Rochele celebra'][index];
-});
 const gallery = [ ['Rochele','01 · ORIGINAL','mascot-malote-3.jpg'],['Rebelde','02 · ACTITUD','avatar-rebel.jpg'],['Skater','03 · CALLE','avatar-skater.jpg'],['Diva','04 · ESTILO','avatar-diva.jpg'],['Sorpresa','05 · EXPRESIÓN','avatar-mindblown.jpg'],['Rochele','06 · RCH-02','rochele-3d/frente.webp'] ];
 const track = select('.track');
 track.replaceChildren();
@@ -272,35 +210,26 @@ track.addEventListener('wheel',()=>setDrift(false),{passive:true});track.addEven
 function moveGallery(direction){setDrift(false);track.scrollBy({left:direction*(track.querySelector('.card').offsetWidth+20),behavior:reduced.matches?'instant':'smooth'});}
 track.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();moveGallery(event.key==='ArrowRight'?1:-1);}});
 select('[data-gallery=previous]').addEventListener('click',()=>moveGallery(-1));select('[data-gallery=next]').addEventListener('click',()=>moveGallery(1));pauseButton.addEventListener('click',()=>setDrift(!drift));
-select('.random').addEventListener('click',()=>{setDrift(false);goTo(partners.offsetTop);track.scrollLeft=Math.floor(Math.random()*6)*(track.querySelector('.card').offsetWidth+20);});
 function updateScene() {
   const storyProgress=clamp(-story.getBoundingClientRect().top/Math.max(1,story.offsetHeight-innerHeight));
-  const active = sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.2).at(-1) || stage;
-  if (active !== activeSection) {
-    activeSection = active;
-    body.dataset.section=active.id;
-    sectionsNav.forEach(link=>{
-      if (link.hash==='#'+active.id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-  }
   body.classList.toggle('gallery-visible',partners.getBoundingClientRect().top<70);
-  body.classList.toggle('scrolled',scrollY>innerHeight*.35);body.classList.toggle('at-end',sections[1].getBoundingClientRect().top<innerHeight*.55);
-  select('.mini').tabIndex=scrollY>innerHeight*.35?0:-1;
-  select('.wordmark').style.transform=mobile.matches||reduced.matches?'none':'translateY('+(-40*clamp(scrollY/innerHeight))+'%)';
-  const opacity = mobile.matches ? [1,1] : reduced.matches ? [storyProgress<.5?1:0,storyProgress>=.5?1:0] : [clamp((storyProgress-.20)/.06)*(1-clamp((storyProgress-.43)/.06)),clamp((storyProgress-.64)/.08)];
+  body.classList.toggle('scrolled',scrollY>innerHeight*.35);body.classList.toggle('at-end',partners.getBoundingClientRect().top<innerHeight*.55);
+  back.hidden = scrollY < innerHeight*.2;
+  const label = scrollY<innerHeight*1.46?'Cómo funciona ↓':scrollY<innerHeight*2.37?'Siguiente ↓':'Beneficios ↓';
+  if (select('.key').textContent !== label) select('.key').textContent = label;
+  const opacity = mobile.matches ? [1,1] : reduced.matches ? [storyProgress<.5?1:0,storyProgress>=.5?1:0] : [clamp((storyProgress+.02)/.07)*(1-clamp((storyProgress-.43)/.06)),clamp((storyProgress-.61)/.08)];
   all('.panel').forEach((panel,index)=>{panel.style.opacity=opacity[index];panel.inert=opacity[index]<.01;panel.setAttribute('aria-hidden',String(opacity[index]<.01));const shift=mobile.matches||reduced.matches?0:1-ease(opacity[index]);panel.querySelectorAll('.mask>span').forEach((line,lineIndex)=>line.style.transform='translateY('+shift*(105+lineIndex*20)+'%)');panel.querySelector('p').style.transform='translateY('+shift*24+'px)';panel.querySelector('.panel-label').style.transform='translateX('+shift*16*(index===0?1:-1)+'px)';});
   const dashes=select('.progress-dashes');dashes.style.left=(opacity[0]>opacity[1]&&!reduced.matches?860:140)*document.documentElement.clientWidth/1440+'px';dashes.style.opacity=Math.max(...opacity);all('.progress-dashes i').forEach((dash,index)=>dash.style.transform='scaleX('+clamp((storyProgress-(index===0?.20:.55))/(index===0?.35:.45))+')');
 }
 function updateOrbit(delta){
   const stageProgress=clamp(-stage.getBoundingClientRect().top/(stage.offsetHeight-innerHeight));
   if (mobile.matches || reduced.matches || film.open) return;
-  if (sections[1].getBoundingClientRect().top <= 0) {
+  if (partners.getBoundingClientRect().top <= 0) {
     currentFrame=orbit.last;
     return;
   }
   const target = clamp(stageProgress/.85) * orbit.last;
-  const speed = lenis ? .27 : .20;
+  const speed = lenis ? .45 : .26;
   currentFrame += (target-currentFrame)*(1-(1-speed)**(Math.min(delta,34)/16.7));
   if (Math.abs(target-currentFrame)<.02) currentFrame=target;
   orbit.render(currentFrame,target);
@@ -311,6 +240,7 @@ function animationFrame(time){
   const delta=Math.min(80,time-previousTime||16.7);
   previousTime=time;
   lenis?.raf(time);
+
   if (lastScroll!==scrollY || document.body.clientWidth!==lastWidth) {
     lastScroll=scrollY;
     lastWidth=document.body.clientWidth;
@@ -333,9 +263,8 @@ function animationFrame(time){
   requestAnimationFrame(animationFrame);
 }
 requestAnimationFrame(animationFrame);
-async function entrance(){await document.fonts.ready;sizePage();body.classList.remove('pre');if(reduced.matches)return;const animations=[];const animate=(element,from,duration,delay)=>{if(element)animations.push(element.animate([from,{opacity:1,transform:'none',filter:'none'}],{duration,delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));};all('.letter').forEach((letter,index)=>animate(letter,{opacity:0,transform:'translateY(60%) rotate(4deg)'},1100,250+index*55));all('.copy .mask>span').forEach((line,index)=>animate(line,{opacity:0,transform:'translateY(100%)'},900,850+index*70));animate(select('.tag'),{opacity:0,transform:'translateX(-20px)'},900,1300);all('.topbar>:not(.mini)').forEach((item,index)=>animate(item,{opacity:0,transform:'translateY(-24px)'},900,500+index*80));all('.bottom>:not(.switch)').forEach((item,index)=>animate(item,{opacity:0,transform:'translateY(24px)'},900,700+index*80));animate(select('.key'),{opacity:0,transform:'translateY(24px)'},900,860);if(mobile.matches)animate(select('.hero-still'),{opacity:0,transform:'scale(1.08)',filter:'blur(10px)'},1800,0);await Promise.allSettled(animations.map(animation=>animation.finished));animations.forEach(animation=>animation.cancel());body.classList.add('ready');}
-setTimeout(()=>body.classList.remove('pre'),4000);setTimeout(()=>{body.classList.remove('pre');body.classList.add('ready');},6000);entrance();
-if (!reduced.matches && window.Lenis) lenis = new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1});
+body.classList.remove('pre');
+if (!reduced.matches && window.Lenis) lenis = new Lenis({lerp:.115,smoothWheel:true,wheelMultiplier:1});
 reduced.addEventListener('change',()=>location.reload());mobile.addEventListener('change',sizePage);
 })();
 </script>

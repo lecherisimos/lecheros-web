@@ -84,9 +84,9 @@ function recorridoRochele(canvas, source) {
   function place(t) {
     const width = innerWidth, height = innerHeight;
     const pull = ease((t-.066)/.326), pan = ease((t-.68)/.215);
-    const h = Math.min(height*1.13,width*.97)*(1-pull) + Math.min(height*.84,width*.83)*pull;
-    const x = width*(.5-.21*pull+.405*pan) - h*4/9;
-    const y = Math.min(height*.29,width*.191)*(1-pull)+(height-h)*.47*pull;
+    const h = Math.min(height*.805,width*.69)*(1-pull) + Math.min(height*.84,width*.83)*pull;
+    const x = width*(.728-.438*pull+.405*pan) - h*4/9;
+    const y = (height-h)*.64*(1-pull)+(height-h)*.47*pull;
     layer.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+(h/1080)+')';
   }
   function draw2D(image,n,opacity) {

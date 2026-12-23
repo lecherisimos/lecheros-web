@@ -14,20 +14,19 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 ## Contenido
 
-- [Web integrada](artifacts/prompt-lab/novu/): Inicio con la órbita de Rochele, [Beneficios](artifacts/prompt-lab/novu/#beneficios), [Planes](artifacts/prompt-lab/novu/#planes) y [Rochele](artifacts/prompt-lab/novu/#rochele) con las poses y la galería.
+El menú de [Inicio](artifacts/prompt-lab/novu/) lleva directamente a las páginas originales. Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
 
-Se conservan las exploraciones independientes como referencia.
-
-- [Beneficios](artifacts/prompt-lab/benefits-film/): versión actual con imágenes estáticas.
-- [Planes](artifacts/prompt-lab/sunfizz/): prototipo de geometría y carrusel.
-- [Rochele](artifacts/prompt-lab/moo-moo/): experiencia independiente.
+- [Beneficios](artifacts/prompt-lab/benefits-film/) mantiene las tres escenas y el reproductor original con imágenes de referencia. [Prompt para producir los dos clips de leche](docs/prompt-beneficios-lecheros.md).
+- [Planes](artifacts/prompt-lab/sunfizz/) abre el carrusel 3D de botellas con Entera al centro.
+- [Rochele](artifacts/prompt-lab/moo-moo/) conserva el carrusel y el recorrido circular. La [demo de la app](artifacts/prompt-lab/moo-moo/#demo) usa datos de prueba.
+- Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [app.js](artifacts/prompt-lab/novu/app.js). Hasta entonces el selector ofrece probar la demo.
 - [Portal](artifacts/prompt-lab/): navegación entre experiencias.
 - [Manual original completo](attachments/branding-lecheros.html): conserva exactamente los bytes recibidos y sus ocho imágenes.
 - [Manual ampliado](artifacts/brand-kit/branding-lecheros.html): recursos de marca y pack enlazado; no es idéntico al manual original.
 
 ## Recorrido de Rochele
 
-El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos y vuelve al inicio. En móvil y con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler 4K» reproduce el MP4 con audio en ambos modos.
+El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil y con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
 
 El archivo `artifacts/prompt-lab/novu/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio carga 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
 
