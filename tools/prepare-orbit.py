@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 
-media = Path(__file__).resolve().parents[1] / "artifacts/prompt-lab/novu/media"
+media = Path(__file__).resolve().parents[1] / "assets/inicio/media"
 source = cv.VideoCapture(str(media / "rochele-4k.mp4"))
 assert source.isOpened() and source.get(cv.CAP_PROP_FRAME_COUNT) == 240
 assert source.get(cv.CAP_PROP_FPS) == 24

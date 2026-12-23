@@ -1,6 +1,6 @@
-# Lecheros — web y branding
+# Lechero — web y branding
 
-Entrega independiente de prototipos web y recursos de marca. La demostración se publica en [GitHub Pages](https://lecherisimos.github.io/lecheros-web/). No incluye la aplicación móvil, la API ni el historial del monorepo.
+Entrega independiente de prototipos web y recursos de marca. La demostración se publica en [GitHub Pages](https://lechero.io/). No incluye la aplicación móvil, la API ni el historial del monorepo.
 
 ## Abrir localmente
 
@@ -14,13 +14,13 @@ Abrir `http://127.0.0.1:4177/`. La entrada conduce al Home de Rochele. Si el pue
 
 ## Contenido
 
-Las cuatro páginas usan la misma barra fija de [navegación y descarga](artifacts/prompt-lab/navbar.js) con [estilos compartidos](artifacts/prompt-lab/navbar.css). Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
+Las cuatro páginas usan la misma barra fija de [navegación y descarga](assets/navbar.js) con [estilos compartidos](assets/navbar.css). Los enlaces anteriores con `#beneficios`, `#planes` y `#rochele` redirigen a esas mismas páginas.
 
-- [Beneficios](artifacts/prompt-lab/benefits-film/) sincroniza el video del 23 de diciembre con el scroll en ambas direcciones.
-- [Planes](artifacts/prompt-lab/sunfizz/) abre el carrusel 3D de botellas con Entera al centro.
-- [Rochele](artifacts/prompt-lab/moo-moo/) conserva el carrusel y el recorrido circular. La demo incluye [Organizar](artifacts/prompt-lab/moo-moo/?rol=organizar#demo) y [Participar](artifacts/prompt-lab/moo-moo/?rol=participar#demo) con datos de prueba.
-- Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](artifacts/prompt-lab/navbar.js). Hasta entonces el selector ofrece probar la demo.
-- [Portal](artifacts/prompt-lab/): navegación entre experiencias.
+- [Beneficios](beneficios/) sincroniza el video del 23 de diciembre con el scroll en ambas direcciones.
+- [Planes](planes/) abre el carrusel 3D de botellas con Entera al centro.
+- [Rochele](rochele/) conserva el carrusel y el recorrido circular. La demo incluye [Organizar](rochele/?rol=organizar#demo) y [Participar](rochele/?rol=participar#demo) con datos de prueba.
+- Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](assets/navbar.js). Hasta entonces el selector ofrece probar la demo.
+- [Inicio](index.html) presenta la app. Tras regenerar las hojas de Beneficios, ejecuta `uv run --with opencv-python-headless python tools/prepare-flow.py` para actualizar la interpolación.
 - [Manual original completo](attachments/branding-lecheros.html): conserva exactamente los bytes recibidos y sus ocho imágenes.
 - [Manual ampliado](artifacts/brand-kit/branding-lecheros.html): recursos de marca y pack enlazado; no es idéntico al manual original.
 
@@ -38,7 +38,7 @@ uv run --with opencv-python-headless tools/prepare-benefits.py artifacts/masters
 
 El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil y con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
 
-El archivo `artifacts/prompt-lab/novu/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio carga 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
+El archivo `assets/inicio/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio carga 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
 
 Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motion.png` para calcular las posiciones intermedias de cada fotograma al ritmo de refresco de la pantalla. Sin WebGL 2 se usa mezcla de imágenes en Canvas 2D. Al detenerse, se recupera el detalle del MP4 original. La interpolación se aplica únicamente al recorrido.
 

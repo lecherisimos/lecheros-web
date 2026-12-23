@@ -1,0 +1,98 @@
+@font-face{font-family:Fredoka;src:url(/assets/inicio/fredoka.woff2);font-weight:300 700}
+@font-face{font-family:Nunito;src:url(/assets/inicio/nunito.woff2);font-weight:200 1000}
+.header nav .try-demo{background:#fed766;color:#2c2a66}
+.rochele{position:relative;z-index:6;color:white;align-items:center;--sun:#fed766;--indigo:#2c2a66}
+.rochele .kicker{color:var(--sun);font:800 13px Nunito;letter-spacing:.15em;text-transform:uppercase}
+.rochele h2{line-height:.98;margin:28px 0 24px;letter-spacing:-.035em}
+.rochele-copy p{max-width:23em;font:600 clamp(17px,1.36vw,23px)/1.45 Nunito}
+.rochele button{border:0;background:transparent;cursor:pointer}
+.rochele [hidden]{display:none!important}
+.rochele .phone-next{border-radius:40px;background:#2c2a66;color:white}
+.rochele{min-height:100svh;display:grid;grid-template-columns:1fr .85fr;gap:6%;padding:110px 9vw 60px;background:radial-gradient(ellipse at 80% 40%,#564aaa,#2c2a66 62%)}
+.rochele-copy{width:100%}
+.rochele-copy h2{font-size:min(5.6vw,10svh)}
+.demo-tabs{display:grid;margin:24px 0;max-width:420px}
+.demo-tabs button{border-top:1px solid #ffffff38;display:flex;align-items:center;gap:22px;padding:16px 0;text-align:left;font-weight:700;color:#e0dff8}
+.demo-tabs button span{font:500 22px Fredoka}
+.demo-tabs button[aria-pressed=true]{color:#fed766}
+.demo-tabs button[aria-pressed=true]:after{content:'→';margin-left:auto;font-size:22px}
+.phone-zone{display:grid;justify-items:center;align-content:center;gap:18px}
+.phone{width:min(320px,84vw);height:clamp(480px,66svh,610px);border-radius:44px;border:9px solid #171539;outline:2px solid #a5a3db;background:white;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 26px 52px #140e4880;touch-action:pan-y}
+.phone-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px;background:#f5d3e3}
+.phone-head strong{font:600 21px Fredoka}
+.phone-head span{font:800 10px Nunito;letter-spacing:.15em}
+.phone-art{background:radial-gradient(ellipse at 50% 75%,#fff3ea,#f5d3e3 75%);flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+.phone-art svg,.phone-art img{position:absolute;inset:0;object-fit:cover;object-position:50% 46%;border-radius:0;height:100%;width:100%;margin:0}
+.phone-art svg{padding:7px;filter:drop-shadow(0 14px 10px #4d386135);transition:transform .36s}
+.phone[data-step="1"] .phone-art svg{transform:scale(.85) rotate(16deg)}
+.phone-body{padding:18px 20px 2px}
+.phone-body h3{font:600 23px/1.05 Fredoka;letter-spacing:-.02em;margin:12px 0 6px}
+.phone-body p{font-size:14px;margin:0}
+.meter{height:6px;background:#eeeaf8;border-radius:9px;overflow:hidden;margin-bottom:5px}
+.meter span{display:block;height:100%;background:#cd2d76;transition:width .3s}
+.goal{font-weight:800;font-size:12px}
+.amount,.demo-arrows{display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:15px;font-weight:800}
+.amount{margin-top:12px}
+.amount button,.demo-arrows button{width:40px;height:40px;display:grid;place-items:center;background:#edeafa;color:var(--ink);border-radius:50%;font-size:22px}
+.amount button:disabled,.demo-arrows button:disabled{opacity:.42;cursor:default}
+.phone-next{padding:13px 10px;margin:15px 17px 18px;font-size:16px}
+@media(max-width:820px){
+.rochele{padding:126px 18px 55px;display:block}
+ .demo-tabs{display:flex;justify-content:space-between;gap:6px;margin:18px auto 22px;max-width:none}
+ .demo-tabs button{border:0;border-radius:12px;background:#ffffff16;flex:1;display:block;text-align:center;padding:9px 4px;font-size:12px}
+ .demo-tabs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+ .demo-tabs button[aria-pressed=true]:after{display:none}
+ .demo-tabs button span{display:block;font-size:13px;margin-top:4px}
+}
+.phone-head,.phone-head strong{display:flex;align-items:center;gap:8px}
+.phone-head strong img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+@media(max-width:820px){
+ .rochele-copy p{display:none}
+ .rochele-copy h2{font-size:clamp(28px,7.7vw,42px);margin:10px 0}
+ .demo-tabs{margin:12px auto 16px}
+ .phone{height:clamp(420px,calc(100svh - 398px),555px)}
+ .phone-body{padding:10px 15px 0}
+ .phone-body h3{font-size:20px}
+ .phone-head{padding:9px 15px}
+ .phone-zone{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.meter span,.phone-art svg{transition:none}}
+/* Lenis ya interpola la posición. Evitar una segunda transición del navegador. */
+html.lenis{scroll-behavior:auto}
+@media(max-width:600px){#demo{scroll-margin-top:-130px}}
+@media(min-width:601px){
+ .sliderNav{transition:opacity .18s}
+ .reading .sliderNav{opacity:0;visibility:hidden}
+}
+@media(max-width:375px){.header nav a{padding:10px 6px}}
+.try-demo{position:fixed;z-index:7;top:calc(var(--bar) + 15px);right:4vw;padding:10px 16px;border-radius:32px;background:white;color:#2c2a66;text-decoration:none;font:550 15px Fredoka;box-shadow:0 2px 0 #2c2a6622}
+.in-demo .try-demo{display:none}
+@media(max-width:600px){.try-demo{top:auto;bottom:14px;right:10px;font-size:13px;padding:10px}}
+.roles{display:flex;gap:4px;background:#19174080;padding:5px;border-radius:30px;max-width:360px;margin:0 0 18px}
+.roles button{flex:1;padding:11px 12px;border-radius:30px;color:#fff;font:550 17px Fredoka}
+.roles button[aria-pressed=true]{background:#fed766;color:#2c2a66}
+.phone[data-role=organizar] .phone-head{background:#fed766}
+.phone[data-role=organizar] .phone-art{background:radial-gradient(ellipse at 50% 75%,#fff7e4,#fed766 82%)}
+.phone[data-role=organizar] .meter span{background:#3d3b8e}
+.phone-body p{line-height:1.32}
+@media(max-width:820px){
+ .roles{margin:10px auto;max-width:320px}
+ .roles button{font-size:15px;padding:9px}
+ .rochele-copy{text-align:center}
+ .rochele{padding-top:calc(var(--bar) + 14px)}
+ .rochele-copy h2{margin:7px 0}
+ .demo-tabs{margin:8px 0 12px}
+ .demo-tabs button{padding:6px 2px}
+ .phone{height:clamp(398px,calc(100svh - 405px),555px)}
+}
+@media(min-width:821px) and (max-height:800px){
+ .rochele-copy h2{margin:14px 0;font-size:8svh}
+ .demo-tabs{margin:14px 0}
+ .demo-tabs button{padding:11px 0}
+}
+
+.hero-heading h2,.demo h2{letter-spacing:-.035em;font-weight:600}
+.hero-heading p{letter-spacing:.12em;font:850 13px Nunito}
+.try-demo{font:550 16px Fredoka;color:#fff;background:#2c2a66;box-shadow:0 4px 16px #2c2a6617}
+.try-demo:hover{background:#3d3b8e}
+@media(max-width:600px){.try-demo{font-size:14px;padding:11px 16px}}
