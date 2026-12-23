@@ -68,3 +68,25 @@ html.lenis{scroll-behavior:auto}
 .try-demo{position:fixed;z-index:7;top:calc(var(--bar) + 15px);right:4vw;padding:10px 16px;border-radius:32px;background:white;color:#2c2a66;text-decoration:none;font:550 15px Fredoka;box-shadow:0 2px 0 #2c2a6622}
 .in-demo .try-demo{display:none}
 @media(max-width:600px){.try-demo{top:auto;bottom:14px;right:10px;font-size:13px;padding:10px}}
+.roles{display:flex;gap:4px;background:#19174080;padding:5px;border-radius:30px;max-width:360px;margin:0 0 18px}
+.roles button{flex:1;padding:11px 12px;border-radius:30px;color:#fff;font:550 17px Fredoka}
+.roles button[aria-pressed=true]{background:#fed766;color:#2c2a66}
+.phone[data-role=organizar] .phone-head{background:#fed766}
+.phone[data-role=organizar] .phone-art{background:radial-gradient(ellipse at 50% 75%,#fff7e4,#fed766 82%)}
+.phone[data-role=organizar] .meter span{background:#3d3b8e}
+.phone-body p{line-height:1.32}
+@media(max-width:820px){
+ .roles{margin:10px auto;max-width:320px}
+ .roles button{font-size:15px;padding:9px}
+ .rochele-copy{text-align:center}
+ .rochele{padding-top:calc(var(--bar) + 14px)}
+ .rochele-copy h2{margin:7px 0}
+ .demo-tabs{margin:8px 0 12px}
+ .demo-tabs button{padding:6px 2px}
+ .phone{height:clamp(398px,calc(100svh - 405px),555px)}
+}
+@media(min-width:821px) and (max-height:800px){
+ .rochele-copy h2{margin:14px 0;font-size:8svh}
+ .demo-tabs{margin:14px 0}
+ .demo-tabs button{padding:11px 0}
+}

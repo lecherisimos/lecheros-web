@@ -18,7 +18,7 @@ Las cuatro páginas usan la misma barra fija de [navegación y descarga](artifac
 
 - [Beneficios](artifacts/prompt-lab/benefits-film/) sincroniza el video del 23 de diciembre con el scroll en ambas direcciones.
 - [Planes](artifacts/prompt-lab/sunfizz/) abre el carrusel 3D de botellas con Entera al centro.
-- [Rochele](artifacts/prompt-lab/moo-moo/) conserva el carrusel y el recorrido circular. La [demo de la app](artifacts/prompt-lab/moo-moo/#demo) usa datos de prueba.
+- [Rochele](artifacts/prompt-lab/moo-moo/) conserva el carrusel y el recorrido circular. La demo incluye [Organizar](artifacts/prompt-lab/moo-moo/?rol=organizar#demo) y [Participar](artifacts/prompt-lab/moo-moo/?rol=participar#demo) con datos de prueba.
 - Para activar las descargas, completa las URL de App Store y Google Play en `stores` dentro de [navbar.js](artifacts/prompt-lab/navbar.js). Hasta entonces el selector ofrece probar la demo.
 - [Portal](artifacts/prompt-lab/): navegación entre experiencias.
 - [Manual original completo](attachments/branding-lecheros.html): conserva exactamente los bytes recibidos y sus ocho imágenes.

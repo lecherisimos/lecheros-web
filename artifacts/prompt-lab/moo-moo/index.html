@@ -14,7 +14,11 @@
   <div class="rochele-copy">
     <span class="kicker">Rochele · Demo interactiva</span>
     <h2 id="rochele-title">Prueba la app <br>con Rochele.</h2>
-    <p>Elige un premio, usa tus lechazos y sigue el sorteo. Aquí puedes probarlo sin registrarte.</p>
+    <div class="roles" role="group" aria-label="Elige tu rol en la demo">
+      <button data-role="organizar" aria-pressed="false">Organizar</button>
+      <button data-role="participar" aria-pressed="true">Participar</button>
+    </div>
+    <p class="role-info"></p>
     <div class="demo-tabs" role="group" aria-label="Pasos de la demostración">
       <button aria-pressed="true">01 <span>Explora el feed</span></button>
       <button aria-pressed="false">02 <span>Elige tus lechazos</span></button>

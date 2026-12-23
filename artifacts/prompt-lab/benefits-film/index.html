@@ -21,7 +21,7 @@ html [hidden]{display:none!important}.still-reference{display:block}.still-refer
 <main class="track"><div class="stage"><canvas aria-hidden="true"></canvas><p class="notice"></p><div class="cards">
 <section class="card" id="scene-0" tabindex="-1"><h1><span class="ln">TU SUERTE,</span><span class="ln">SIN APURO.</span></h1><p class="sentence ln">Desliza el feed, elige un premio y decide cuántos lechazos usar. No vencen y puedes usarlos con tu suscripción activa.</p><img class="still-reference" src="media/still-0.webp" alt="Caja de leche Lecheros y vaso vacío" width="1280" height="720"></section>
 <section class="card" id="scene-1" tabindex="-1"><h2><span class="ln">SI NO LLEGA,</span><span class="ln">VUELVEN.</span></h2><p class="sentence ln">Si el sorteo no alcanza la meta al cerrar, recuperas tus lechazos.</p><div class="stats"><div class="ln"><strong>0</strong><span>Vencimiento de créditos</span></div><div class="ln"><strong>100%</strong><span>Devuelto si no llega a la meta</span></div><div class="ln"><strong>3 DÍAS</strong><span>Para confirmar o reclamar</span></div></div><img class="still-reference" src="media/still-120.webp" alt="La leche cae al vaso" width="1280" height="720"></section>
-<section class="card" id="scene-2" tabindex="-1"><h2><span class="ln">RECIBE.</span><span class="ln">CONFIRMA.</span></h2><p class="sentence ln">Si ganas, tienes tres días desde el aviso de entrega para confirmar o reclamar. El vendedor cobra cuando se confirma la entrega.</p><div class="actions"><a class="button ln" href="../sunfizz/">Ver planes</a><a class="ln" href="#scene-0">Volver al inicio</a></div><img class="still-reference" src="media/still-239.webp" alt="Vaso lleno de leche" width="1280" height="720"></section>
+<section class="card" id="scene-2" tabindex="-1"><h2><span class="ln">RECIBE.</span><span class="ln">CONFIRMA.</span></h2><p class="sentence ln">Si ganas, tienes tres días desde el aviso de entrega para confirmar o reclamar. El vendedor cobra cuando se confirma la entrega.</p><div class="actions"><a class="button ln" href="../sunfizz/">Ver planes</a><a class="ln" href="../sunfizz/">Ver planes</a></div><img class="still-reference" src="media/still-239.webp" alt="Vaso lleno de leche" width="1280" height="720"></section>
 </div><div class="base"><span class="counter" aria-label="Escena actual">01 / 03</span><span class="hint">Desliza para descubrir</span><div class="progress" aria-hidden="true"><span></span></div></div></div></main>
 <script src="film.js"></script>
 <script>
@@ -60,8 +60,8 @@ function chooseAudience(index){
   });
   cards[1].querySelector('.stats').hidden=index===0;
   const action=cards[2].querySelector('.button');
-  action.textContent=index===0?'Ver cómo participan':'Ver planes';
-  action.href=index===0?'../moo-moo/#demo':'../sunfizz/';
+  action.textContent=index===0?'Probar como organizador':'Probar como participante';
+  action.href='../moo-moo/?rol='+(index===0?'organizar':'participar')+'#demo';
 }
 modes.forEach((button,i)=>button.onclick=()=>chooseAudience(i));
 chooseAudience(0);

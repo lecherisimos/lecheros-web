@@ -121,10 +121,30 @@ function applyFinish(group,cap,front,glass,tier){
   const collarGeometry=new THREE.CylinderGeometry(.232,.255,.17,64,1,true),collarVertices=collarGeometry.attributes.position;
   for(let vertex=0;vertex<collarVertices.count;vertex++){const angle=Math.atan2(collarVertices.getZ(vertex),collarVertices.getX(vertex)),ridge=1+.022*Math.cos(angle*32);collarVertices.setX(vertex,collarVertices.getX(vertex)*ridge);collarVertices.setZ(vertex,collarVertices.getZ(vertex)*ridge)}collarGeometry.computeVertexNormals();
   const collar=new THREE.Mesh(collarGeometry,new THREE.MeshStandardMaterial({color:'#2c2a66',metalness:.8,roughness:.23}));collar.position.y=2.04-BH/2;group.add(collar);ringAt(.255,.012,1.955);ringAt(.233,.011,2.125);
-  const seal=new THREE.Mesh(new THREE.CylinderGeometry(.128,.128,.024,48),metal);seal.rotation.x=Math.PI/2;seal.position.set(0,1.56-BH/2,.45);group.add(seal);
-  const sealFace=new THREE.Mesh(new THREE.CircleGeometry(.109,48),new THREE.MeshStandardMaterial({color:'#2c2a66',metalness:.5,roughness:.3}));sealFace.position.set(0,1.56-BH/2,.465);group.add(sealFace);
-  const monogramShape=new THREE.Shape();monogramShape.moveTo(-.033,-.052);monogramShape.lineTo(-.033,.052);monogramShape.lineTo(-.01,.052);monogramShape.lineTo(-.01,-.03);monogramShape.lineTo(.038,-.03);monogramShape.lineTo(.038,-.052);monogramShape.closePath();
-  const monogram=new THREE.Mesh(new THREE.ExtrudeGeometry(monogramShape,{depth:.009,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.003,bevelThickness:.003}),metal);monogram.position.set(0,1.56-BH/2,.468);group.add(monogram);
+  // El sello comparte los triángulos del hombro, incluso en la vista de perfil.
+  const stamp=newCanvas(512,512),ctx=stamp.getContext('2d');
+  const gold=ctx.createLinearGradient(0,0,512,380);
+  gold.addColorStop(0,'#ba8429');gold.addColorStop(.45,'#ffe79a');gold.addColorStop(1,'#ca8d22');
+  for(const [radius,fill] of [[240,gold],[209,'#2c2a66']]){
+    ctx.beginPath();ctx.arc(256,256,radius,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  }
+  ctx.fillStyle=gold;ctx.fillRect(197,155,47,202);ctx.fillRect(197,311,136,46);
+  const patch=glass.geometry.clone(),{position,uv}=patch.attributes;
+  const indices=[],triangles=patch.index.array;
+  for(let i=0;i<position.count;i++){
+    const angle=Math.atan2(position.getX(i),position.getZ(i));
+    uv.setXY(i,.5+angle*.445/.274,.5+(position.getY(i)+BH/2-1.56)/.255);
+  }
+  for(let i=0;i<triangles.length;i+=3){
+    const a=triangles[i],b=triangles[i+1],c=triangles[i+2];
+    if(position.getZ(a)>.3 && Math.abs(position.getY(a)+BH/2-1.56)<.18) indices.push(a,b,c);
+  }
+  patch.setIndex(indices);
+  const sticker=new THREE.Mesh(patch,new THREE.MeshStandardMaterial({
+    map:canvasTexture(stamp),alphaTest:.5,metalness:.36,roughness:.31,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+  }));
+  group.add(sticker);
   ringAt(.482,.022,.085,new THREE.MeshPhysicalMaterial({color:'#fff9ed',roughness:.035,metalness:.15,transparent:true,opacity:.6,clearcoat:1}));
 }
 for(let index=0;index<count;index++){const plan=plans[index],group=new THREE.Group(),liquid=new THREE.Mesh(liquidGeometry,new THREE.MeshPhysicalMaterial({color:plan.color,roughness:.22,emissive:plan.color,emissiveIntensity:.25,clearcoat:.7})),glass=new THREE.Mesh(glassGeometry,glassMaterial),cap=new THREE.Mesh(capGeometry,new THREE.MeshStandardMaterial({color:plan.cap,metalness:.55,roughness:.32})),front=new THREE.Mesh(frontGeometry,new THREE.MeshPhysicalMaterial({map:label(plan,false),transparent:true,alphaTest:.5,roughness:.55,clearcoat:.25})),backLabel=new THREE.Mesh(backGeometry,new THREE.MeshPhysicalMaterial({map:label(plan,true),transparent:true,alphaTest:.5,roughness:.55,clearcoat:.25}));front.position.y=.6-BH/2;backLabel.position.y=.62-BH/2;backLabel.material.onBeforeCompile=shader=>{Object.assign(shader.uniforms,rowUniforms);shader.fragmentShader='uniform vec3 sweep; uniform float dim; uniform float streak; uniform float activeRow;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
