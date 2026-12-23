@@ -58,3 +58,20 @@ html:has(#availability-dialog[open]){overflow:hidden}
  .le-nav button{gap:6px}
 }
 @media(max-width:600px) and (orientation:landscape){.le-nav nav a{font-size:11px;padding-inline:5px}.le-nav button svg{display:none}}
+@media(pointer:coarse){
+ .le-nav button,.le-nav nav a{min-height:40px}
+ .le-nav nav a{display:grid;place-items:center}
+ .le-nav,.le-nav *{touch-action:manipulation}
+}
+@media(max-height:520px) and (min-width:560px){
+ :root{--bar:52px}
+ .le-nav{grid-template-columns:1fr auto 1fr;grid-template-rows:1fr;padding:0 10px}
+ .le-nav nav{grid-area:1/2;gap:0}
+ .le-nav nav a{font-size:13px;padding:10px 8px}
+ .le-nav button{font-size:13px;padding:8px 11px;gap:6px}
+ .le-nav .le-logo{font-size:23px}
+}
+@media(max-height:520px) and (max-width:640px){
+ .le-nav nav a{font-size:12px;padding-inline:6px}
+ .le-nav button svg{display:none}
+}

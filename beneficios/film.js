@@ -102,6 +102,7 @@ function createMilkFilm(canvas, onReady) {
     }
   }
   function resize(){
+    if(canvas.width===1280 && canvas.height===720) return;
     canvas.width=1280;
     canvas.height=720;
     drawn=-1;

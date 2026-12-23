@@ -96,3 +96,90 @@ html.lenis{scroll-behavior:auto}
 .try-demo{font:550 16px Fredoka;color:#fff;background:#2c2a66;box-shadow:0 4px 16px #2c2a6617}
 .try-demo:hover{background:#3d3b8e}
 @media(max-width:600px){.try-demo{font-size:14px;padding:11px 16px}}
+
+/* Reservar el área de los controles fuera del giro del cartón. */
+@media(max-width:600px) and (orientation:portrait){
+ .hero-heading{top:calc(var(--bar) + 22px)}
+ .hero-heading h2{font-size:min(14vw,60px)}
+ .arrows{top:calc(var(--bar) + 106px)}
+ .enhanced .part1{min-height:560px}
+ .enhanced .mainCanvas{top:calc(var(--bar) + 166px);bottom:94px;height:auto;padding:0}
+ .mainCanvas canvas{max-height:100%;max-width:88vw;object-fit:contain}
+ .pillWrap{left:28%;bottom:12px;height:70px}
+ .pillWrap .pill{font-size:14px;line-height:22px;padding:10px 12px;white-space:nowrap;max-width:51vw}
+ .enhanced .try-demo{position:absolute;top:calc(max(560px,100svh) - 82px);bottom:auto;right:6vw;padding:12px 16px;line-height:20px;white-space:nowrap;color:var(--ink);background:white;box-shadow:0 4px #2c2a6633}
+ .art{bottom:21svh}
+ .enhanced .headline{padding:64px 16px 20px}
+ .enhanced .etape .card-body{min-height:0}
+ .enhanced .data .icon{font-size:84px}
+ #demo{scroll-margin-top:-130px}
+}
+@media(max-height:750px) and (orientation:portrait){
+ .rochele-copy .kicker,.rochele-copy h2{display:none}
+ .rochele{padding:calc(var(--bar) + 3px) 12px 24px}
+ .rochele .roles{margin:6px auto}
+ .phone{height:clamp(335px,100svh - 285px,460px);width:min(90vw,320px);border-width:6px}
+ .phone .phone-next{font-size:14px;padding:12px 6px;margin:8px 12px 12px}
+ .phone-body h3{font-size:18px;margin:6px 0}
+ .phone-body p{font-size:13px}
+ .phone-head{padding:5px 14px}
+ .amount{margin-top:6px}
+ .demo-tabs{margin:6px 0 9px}
+ .demo-tabs button span{font-size:12px;margin-top:1px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .enhanced .part1{min-height:330px;height:100svh}
+ .enhanced .wheel,.enhanced .mainCanvas,.enhanced .sliderNav{position:absolute}
+ .enhanced .mainCanvas{left:61%;padding-top:46px}
+ .hero-heading{top:30%;left:4%;width:auto;text-align:left;z-index:2}
+ .hero-heading h2{font-size:7vw}
+ .hero-heading p{font-size:11px}
+ .arrows{top:60%;left:4vw;translate:0;width:39vw;gap:3px;padding:4px}
+ .arrows button,.arrows .pause{font-size:clamp(11px,1.8vw,15px);height:42px;padding:0}
+ .arrows .pause{flex-basis:34px}
+ .pillWrap{left:auto;right:2vw;transform:none;bottom:12px}
+ .pillWrap .pill{font-size:13px;padding:10px}
+ .art{width:19vw;bottom:27%;border-width:4px}
+ .half.left .art{display:none}
+ .half.right .art{right:1vw}
+ .try-demo{position:absolute;top:calc(var(--bar) + 6px);bottom:auto;right:2vw}
+ .enhanced .sectionCercle{height:auto;overflow:hidden;background:var(--cream)}
+ .enhanced .ring,.enhanced .cercle{position:relative;inset:auto;width:auto;height:auto;transform:none!important}
+ .enhanced .etape{position:relative;inset:auto;transform:none;width:100%;height:auto;padding:22px 12vw}
+ .enhanced .headline{padding-top:70px}
+ .arc,.allBulles{display:none!important}
+ .enhanced .icon{font-size:64px}
+ .rochele{display:grid;grid-template-columns:42% 54%;gap:4%;padding:calc(var(--bar) + 12px) 4vw 24px}
+ .rochele-copy h2{font-size:28px;margin:8px 0}
+ .rochele-copy p,.rochele-copy .kicker{display:none}
+ .demo-tabs{display:grid;gap:0;margin:6px 0}
+ .demo-tabs button{display:flex;gap:10px;font-size:13px;padding:7px}
+ .demo-tabs button span{font-size:14px;margin:0}
+ .phone{width:100%;max-width:330px;height:340px;border-width:6px}
+ .phone-head{padding:4px 12px}
+ .phone-body{padding:6px 12px}
+ .phone-body h3{font-size:18px;margin:4px 0}
+ .phone-body p{font-size:13px}
+ .phone .phone-next{margin:4px 12px 10px;font-size:14px;padding:10px}
+ .amount{margin-top:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .rochele .phone{height:clamp(252px,100svh - 72px,368px)}
+ .rochele .roles{margin:6px auto}
+ .roles button{font-size:14px;padding:9px 4px}
+ .rochele .demo-tabs{margin:8px 0}
+ .demo-tabs button[aria-pressed=true]:after{display:none}
+ .rochele .phone-body{padding:2px 12px}
+ .rochele .phone-next{margin:5px 10px 8px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .rochele .phone-head{display:none}
+ .rochele .phone-body p{font-size:12px}
+ .rochele .phone-body h3{font-size:16px}
+ .rochele-copy h2{font-size:22px}
+ .art{width:16vw;bottom:30%}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .mainCanvas canvas{max-height:80svh;object-fit:contain}
+ .enhanced .part1{min-height:100svh}
+}

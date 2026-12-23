@@ -96,9 +96,22 @@ if(pendingFocus!==null&&Math.abs(current-[0,1.7,3.4][pendingFocus])<.002){cards[
 if(current!==target)schedule();else previousTime=0;
 }
 function schedule(){if(!frameRequest)frameRequest=requestAnimationFrame(update);}
-function scroll(){target=Math.max(0,Math.min(3.4,scrollY/stage.clientHeight));schedule();}
-function resize(){film.resize();dirty=true;scroll();}
-function jump(scene){const rests=[0,1.7,3.4];const destination=rests[scene]*stage.clientHeight;pendingFocus=scene;scrollTo({top:destination,behavior:!motion.matches&&Math.abs(destination-scrollY)/stage.clientHeight<=2.6?'smooth':'instant'});scroll();if(Math.abs(destination-scrollY)<1){dirty=true;schedule();}}
+// Usar todo el recorrido incluso cuando se oculta la barra del navegador móvil.
+let unit=0,portrait=innerHeight>innerWidth;
+function scroll(){
+  target=Math.max(0,Math.min(3.4,scrollY/unit));
+  schedule();
+}
+function resize(){
+  const nextPortrait=innerHeight>innerWidth;
+  unit=(document.documentElement.scrollHeight-innerHeight)/3.4;
+  if(portrait!==nextPortrait){
+    portrait=nextPortrait;
+    scrollTo({top:current*unit,behavior:'instant'});
+  }
+  film.resize();dirty=true;scroll();
+}
+function jump(scene){const rests=[0,1.7,3.4];const destination=rests[scene]*unit;pendingFocus=scene;scrollTo({top:destination,behavior:!motion.matches&&Math.abs(destination-scrollY)/stage.clientHeight<=2.6?'smooth':'instant'});scroll();if(Math.abs(destination-scrollY)<1){dirty=true;schedule();}}
 document.querySelectorAll('a[href^="#scene-"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();jump(Number(link.hash.slice(-1)));}));
 nextButton.addEventListener('click',()=>jump((Math.round(progress)+1)%3));nextButton.hidden=false;
 document.documentElement.classList.add('enhanced');addEventListener('scroll',scroll,{passive:true});addEventListener('resize',resize);motion.addEventListener('change',()=>{current=target;dirty=true;scroll();});
