@@ -1,7 +1,41 @@
+// Preparar el movimiento fuera del navegador evita subir texturas de 4 MP
+// al primer gesto. Las hojas originales quedan como respaldo sin WebCodecs.
+function sequence(surface,name){
+  let decoder, pending=false, failed=!window.VideoDecoder, generation=0;
+  let previous=0, direction=1;
+  function draw(progress){
+    if(failed)return null;
+    if(!pending){
+      pending=true;
+      const token=generation;
+      const fallback=()=>{if(token===generation)failed=true};
+      const src='/assets/inicio/media/'+name+'.mp4';
+      import('/beneficios/frames.js?v=2').then(({openFrames})=>
+        openFrames({src},()=>{},fallback,surface)
+      ).then(result=>{
+        if(token!==generation)result.close();
+        else decoder=result;
+      }).catch(fallback);
+    }
+    if(progress!==previous)direction=progress>previous?1:-1;
+    previous=progress;
+    return decoder?.draw(progress,direction)??false;
+  }
+  function close(){
+    if(!pending)return;
+    generation++;
+    decoder?.close();
+    decoder=null;
+    pending=false;
+  }
+  return {draw,close};
+}
+
 // Una hoja WebP agrupa 16 recortes consecutivos de 480 × 540.
 // El MP4 aporta el detalle al detenerse, sin depender de búsquedas durante el giro.
 function recorridoRochele(canvas, source) {
 
+  const clip=sequence(canvas,'giro');
   const sheets = new Map();
   const movie = document.createElement('video');
   movie.muted = true;
@@ -102,6 +136,32 @@ function recorridoRochele(canvas, source) {
     ctx.globalAlpha = opacity;
     ctx.drawImage(image,n%4*480,Math.floor(n%16/4)*540,480,540,0,0,canvas.width,canvas.height);
   }
+  let previousPosition=-1, previousSize='';
+  function drawSheets(position,target,n,size){
+    if (renderer === undefined) {
+      renderer = createOrbitRenderer(canvas);
+      if (!renderer) ctx=canvas.getContext('2d');
+    }
+    prepare(Math.floor(n/16),position>0 || target>0);
+    const base=Math.floor(position);
+    let first=sheets.get(Math.floor(base/16));
+    let second=sheets.get(Math.floor(Math.ceil(position)/16));
+    const map=sheets.get('motion');
+    const key=[position.toFixed(3),size,!!map,!!first,!!second].join(':');
+    if (key!==painted && (first || second)) {
+      const start=first ? base : base+1;
+      const mix=first && second ? position-base : 0;
+      first ||= second;
+      second ||= first;
+      if (renderer) renderer.draw(first,second,map,start,mix);
+      else {
+        draw2D(first,start,1);
+        if (mix) draw2D(second,start+1,mix);
+      }
+      painted=key;
+      document.body.classList.add('scene-on');
+    }
+  }
   function render(position, target) {
     const n = Math.round(position), now = performance.now();
     const size = innerWidth+'x'+innerHeight;
@@ -117,33 +177,16 @@ function recorridoRochele(canvas, source) {
       lastDetail=-1;
       detail.classList.remove('sharp');
     }
-    if (renderer === undefined) {
-      renderer = createOrbitRenderer(canvas);
-      if (!renderer) ctx=canvas.getContext('2d');
-    }
-    prepare(Math.floor(n/16),position>0 || target>0);
     if (!cover.src)cover.src='/assets/inicio/media/entrada.webp';
-    // No volver a pintar una escena inmóvil ni buscar otro cuadro en el MP4.
-    if (lastDetail===n && position===target) return;
-    const base=Math.floor(position);
-    let first=sheets.get(Math.floor(base/16));
-    let second=sheets.get(Math.floor(Math.ceil(position)/16));
-    const map=sheets.get('motion');
-    const key=[position.toFixed(3),size,!!map,!!first,!!second].join(':');
-    if (key!==painted && (first || second)) {
-      const start=first ? base : base+1;
-      const mix=first && second ? position-base : 0;
-      first ||= second;
-      second ||= first;
+    const updated=clip.draw(position/last);
+    if(lastDetail===n && position===target)return;
+    if(position!==previousPosition || previousSize!==size){
       place(position/last);
-      if (renderer) renderer.draw(first,second,map,start,mix);
-      else {
-        draw2D(first,start,1);
-        if (mix) draw2D(second,start+1,mix);
-      }
-      painted=key;
-      document.body.classList.add('scene-on');
+      previousPosition=position;
+      previousSize=size;
     }
+    if(updated===null)drawSheets(position,target,n,size);
+    else if(updated)document.body.classList.add('scene-on');
     if (failed || now<settled || Math.abs(position-target)>.03 || lastDetail===n) return;
     if(n===0 && cover.naturalWidth){
       place(0);
@@ -154,6 +197,8 @@ function recorridoRochele(canvas, source) {
       return;
     }
     if(n===0 || navigator.connection?.saveData)return;
+    // No competir con la secuencia durante las pausas breves del gesto.
+    if(!objectURL && now<settled+500)return;
     loadMovie();
     if (movie.readyState<1 || movie.seeking) return;
     const time=(n+.25)/24;
@@ -167,6 +212,7 @@ function recorridoRochele(canvas, source) {
   }
 
   function reset() {
+    clip.close();
     painted = '';
     document.body.classList.remove('scene-on');
     generation++;
@@ -189,7 +235,7 @@ function recorridoRochele(canvas, source) {
 }
 
 // En móvil, el primer gesto recorre la entrada de Rochele. Solo se descargan
-// las tres primeras hojas del vídeo, sin cargar el máster 4K ni el mapa completo.
+// los primeros dos segundos del vídeo, sin cargar el máster 4K.
 function mobileWalk(poster){
   const surface=document.createElement('canvas');
   surface.width=480;surface.height=540;
@@ -197,6 +243,7 @@ function mobileWalk(poster){
   surface.setAttribute('role','img');
   surface.setAttribute('aria-label',poster.alt);
   const ctx=surface.getContext('2d',{alpha:false});
+  const clip=sequence(surface,'pasos');
   const sheets=[];
   let position=0,painted=-1;
   function load(id){
@@ -212,16 +259,23 @@ function mobileWalk(poster){
   }
   return (enabled,delta)=>{
     if(!enabled||navigator.connection?.saveData){
+      clip.close();
       if(surface.isConnected)surface.replaceWith(poster);
       return;
     }
     if(scrollY>innerHeight*1.25)return;
-    load(0);
-    if(scrollY>0){load(1);load(2)}
+
     const target=47*Math.max(0,Math.min(1,scrollY/(innerHeight*.82)));
     const remaining=target-position;
     position+=Math.sign(remaining)*Math.min(Math.abs(remaining)*(1-Math.exp(-delta/85)),delta*.085);
     if(Math.abs(position-target)<.01)position=target;
+    const updated=clip.draw(position/47);
+    if(updated!==null){
+      if(updated&&!surface.isConnected)poster.replaceWith(surface);
+      return;
+    }
+    load(0);
+    if(scrollY>0){load(1);load(2)}
     if(position===painted&&surface.isConnected)return;
     const frame=Math.floor(position);
     if(!sheets[frame>>4]||!sheets[Math.ceil(position)>>4])return;

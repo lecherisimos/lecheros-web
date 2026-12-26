@@ -38,11 +38,15 @@ uv run --with av --with opencv-python-headless --with imageio-ffmpeg tools/prepa
 
 ## Recorrido de Rochele
 
-El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil se carga una hoja al inicio y dos más al desplazar. Con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
+El Home utiliza fuentes, Lenis y medios locales. En escritorio, la rueda recorre la toma en ambas direcciones. La barra espaciadora avanza por capítulos. En móvil se carga solo el tramo de entrada (96 cuadros). Con movimiento reducido se muestran imágenes fijas. El botón «Ver tráiler» reproduce el MP4 con audio en ambos modos.
 
-El archivo `assets/inicio/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. La versión de escritorio mantiene hasta cinco de las 15 hojas de 16 recortes WebP de 480 × 540. Cada hoja organiza los fotogramas en una cuadrícula de 4 × 4. El fondo de estudio se extiende con un degradado y una máscara suave.
+El archivo `assets/inicio/media/rochele-4k.mp4` es el original del 22 de diciembre de 2026, con 240 fotogramas a 24 fps en 3840 × 2160. El recorrido de Inicio usa un MP4 a 48 fps con interpolación de movimiento calculada durante la exportación. WebCodecs recibe grupos de 16 cuadros y conserva hasta cuatro grupos cerca de la posición que marca el scroll. En escritorio se usan 480 cuadros de giro.mp4. En móvil se usa pasos.mp4. El recorte de detalle se solicita solo tras una pausa en escritorio. Si no hay WebCodecs se usan las hojas WebP originales y, donde esté disponible, la interpolación WebGL.
 
-Con WebGL 2, `interpolacion.js` utiliza el flujo óptico bidireccional de `motion.png` para calcular las posiciones intermedias de cada fotograma al ritmo de refresco de la pantalla. Sin WebGL 2 se usa mezcla de imágenes en Canvas 2D. La portada usa entrada.webp. Al detenerse después de desplazar, el detalle se obtiene del recorte detalle.mp4 de 960 × 1080. El archivo 4K se reserva para el tráiler. La interpolación se aplica únicamente al recorrido.
+Para volver a generar las secuencias de Inicio y sus índices
+
+```sh
+uv run --with av --with imageio-ffmpeg --with opencv-python-headless tools/prepare-walk.py
+```
 
 Para regenerar las hojas y los mapas con un vídeo del mismo formato, desde la raíz del repositorio:
 
@@ -69,6 +73,12 @@ NODE_PATH=/tmp/lechero-tests/node_modules node tools/performance.cjs
 ```
 
 El límite de carga suma los cuerpos de las respuestas completadas hasta 2,2 segundos después del evento load, en KiB y sin compresión HTTP. Se comprueban también la galería, el recorrido de ida y vuelta del vaso, los triángulos dibujados en Planes, la pausa, el cambio de plan, la fila final y el inicio de la escena de Rochele. Los cuadros dibujados son una señal de regresión y dependen del equipo.
+
+La prueba de continuidad usa Brave en macOS, con 8 Mbps y 70 ms de latencia simulada. Mide intervalos entre dibujos durante el primer desplazamiento y el regreso en Inicio y Beneficios. Falla cuando el intervalo máximo supera 120 ms o el percentil 95 supera 45 ms. Estas métricas miden dibujos en canvas y no garantizan la frecuencia física de la pantalla.
+
+```sh
+NODE_PATH=/tmp/lechero-tests/node_modules node tools/scroll.cjs
+```
 
 ## Límites actuales
 

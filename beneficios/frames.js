@@ -1,6 +1,6 @@
 // Los índices apuntan al único MP4. El descodificador recibe grupos cerrados
-// de 8 cuadros y conserva como máximo cuatro grupos alrededor del gesto.
-export async function openFrames(video, wake, recover) {
+// de tamaño fijo y conserva como máximo cuatro grupos alrededor del gesto.
+export async function openFrames(video, wake, recover, surface=null) {
   if (!window.VideoDecoder) throw Error('VideoDecoder unavailable');
   const index=await fetch(video.src.replace(/\.mp4$/,'.json')).then(r=>r.json());
   const {group,offsets,codec,description}=index;
@@ -11,11 +11,13 @@ export async function openFrames(video, wake, recover) {
   if (!response.ok) throw Error('Video unavailable');
   const data=new Uint8Array(offsets.at(-1));
   const reader=response.body.getReader();
-  const canvas=document.createElement('canvas');
-  canvas.width=video.width;
-  canvas.height=video.height;
-  canvas.setAttribute('role','img');
-  canvas.setAttribute('aria-label',video.getAttribute('aria-label'));
+  const canvas=surface||document.createElement('canvas');
+  if(!surface){
+    canvas.width=video.width;
+    canvas.height=video.height;
+    canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-label',video.getAttribute('aria-label'));
+  }
   const ctx=canvas.getContext('2d',{alpha:false});
   const cache=new Map();
   let available=0, wanted=[], busy=false, disposed=false, shown=-1;
@@ -37,8 +39,7 @@ export async function openFrames(video, wake, recover) {
     if(decoder.state!=='closed')decoder.close();
     cache.forEach(frame=>frame.close());
     cache.clear();
-    canvas.remove();
-    video.hidden=false;
+    if(!surface){canvas.remove();video.hidden=false;}
   }
   function fail(){
     if(disposed)return;
@@ -90,13 +91,14 @@ export async function openFrames(video, wake, recover) {
       }
       pump();
     }
-    if(shown===frame||!cache.has(frame))return;
-    ctx.drawImage(cache.get(frame),0,0);
-    if(!canvas.isConnected){
+    if(shown===frame||!cache.has(frame))return false;
+    ctx.drawImage(cache.get(frame),0,0,canvas.width,canvas.height);
+    if(!surface&&!canvas.isConnected){
       video.before(canvas);
       video.hidden=true;
     }
     shown=frame;
+    return true;
   }
   return {draw,close,atEnd:()=>shown===offsets.length-2};
 }
