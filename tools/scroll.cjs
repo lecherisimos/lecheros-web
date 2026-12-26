@@ -7,7 +7,7 @@ async function run(browser,width,path){
   try{
     const cdp=await page.context().newCDPSession(page);
     await cdp.send('Network.enable');
-    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:70,downloadThroughput:1e6,uploadThroughput:5e5});
+    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:Number(process.env.LATENCY||70),downloadThroughput:1e6,uploadThroughput:5e5});
     page.on('pageerror',e=>console.error(e.message));
     await page.addInitScript(()=>{
       window.draws=[];

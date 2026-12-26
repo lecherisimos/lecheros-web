@@ -5,6 +5,21 @@
 if (['#planes','#beneficios','#rochele'].includes(location.hash)) location.replace('/'+location.hash.slice(1)+location.search);
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Pedir el tramo inicial mientras se procesa la página. Mantener el MP4
+// como flujo para poder dibujar antes de terminar la descarga.
+let firstWalk=null;
+if(window.VideoDecoder&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData){
+  const compact=matchMedia('(max-width: 820px), (max-height:520px) and (orientation:landscape)').matches;
+  const base='/assets/inicio/media/'+(compact?'pasos':'giro');
+  firstWalk={
+    src:base+'.mp4',
+    index:fetch(base+'.json').then(r=>r.json()).catch(()=>null),
+    stream:fetch(base+'.mp4').catch(()=>null)
+  };
+}
+</script>
+<link rel="modulepreload" href="/beneficios/frames.js?v=3">
 <title>Lechero — Sin roche. Pura suerte.</title>
 <meta name="description" content="Conoce Lechero: sorteos por suscripción, créditos para participar y entrega antes del pago al vendedor.">
 
@@ -127,7 +142,7 @@ h1,h2,.chapter-links,.quote,.connect{font-family:Fredoka,Arial,sans-serif}
 <noscript><style>[data-gallery-src]{display:none}.gallery-controls,.menu-button,.random,.key{display:none}.caption{transform:none}.hero-still{display:block}.hero-still{content:url('/assets/inicio/media/frente.webp')}@media(min-width:821px){.hero-still{display:none}.no-js .story{height:auto;padding:70px 8%;background:#f9f9f9}.no-js .stick{height:auto;overflow:visible;position:static}.no-js .panel,.no-js .panel:first-child{position:relative;left:auto;top:auto;width:auto;margin-bottom:60px}.no-js .panel-art{display:block;width:400px;height:400px;object-fit:contain;position:absolute;right:0;top:-30px}.no-js .panel p{max-width:45%}}</style></noscript>
 <script src="/rochele/vendor/lenis.min.js"></script>
 <script src="/assets/inicio/interpolacion.js"></script>
-<script src="/assets/inicio/recorrido.js?v=2"></script>
+<script src="/assets/inicio/recorrido.js?v=3"></script>
 
 <script>
 (() => {

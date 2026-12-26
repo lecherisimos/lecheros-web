@@ -2,12 +2,12 @@
 // de tamaño fijo y conserva como máximo cuatro grupos alrededor del gesto.
 export async function openFrames(video, wake, recover, surface=null) {
   if (!window.VideoDecoder) throw Error('VideoDecoder unavailable');
-  const index=await fetch(video.src.replace(/\.mp4$/,'.json')).then(r=>r.json());
+  const index=await video.index || await fetch(video.src.replace(/\.mp4$/,'.json')).then(r=>r.json());
   const {group,offsets,codec,description}=index;
   const config={codec,description:new Uint8Array(description),
     optimizeForLatency:true,hardwareAcceleration:'prefer-software'};
   if (!(await VideoDecoder.isConfigSupported(config)).supported) throw Error('Codec unavailable');
-  const response=await fetch(video.src);
+  const response=await video.stream || await fetch(video.src);
   if (!response.ok) throw Error('Video unavailable');
   const data=new Uint8Array(offsets.at(-1));
   const reader=response.body.getReader();

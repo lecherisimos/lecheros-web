@@ -10,8 +10,10 @@ function sequence(surface,name){
       const token=generation;
       const fallback=()=>{if(token===generation)failed=true};
       const src='/assets/inicio/media/'+name+'.mp4';
-      import('/beneficios/frames.js?v=2').then(({openFrames})=>
-        openFrames({src},()=>{},fallback,surface)
+      const input=firstWalk?.src===src?firstWalk:{src};
+      firstWalk=null;
+      import('/beneficios/frames.js?v=3').then(({openFrames})=>
+        openFrames(input,()=>{},fallback,surface)
       ).then(result=>{
         if(token!==generation)result.close();
         else decoder=result;
